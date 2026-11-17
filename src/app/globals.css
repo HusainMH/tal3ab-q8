@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────
+   TAL3AB Q8 brand — Gulf Edition v2.0
+   Use these as Tailwind classes: bg-gulf, text-sadu, border-sand …
+   ─────────────────────────────────────────────── */
+@theme {
+  --color-gulf: #0b3c49;       /* Gulf Deep  عمق الخليج — 40% */
+  --color-pearl: #f6f0e4;      /* Pearl      لؤلؤ        — 28% */
+  --color-sadu: #b23a2e;       /* Sadu Red   أحمر السدو  — 14% */
+  --color-sand: #d9b77e;       /* Desert Sand رمل البر   — 10% */
+  --color-turquoise: #1fa3a0;  /* Gulf Turquoise فيروز الخليج */
+  --color-palm: #3e7d4f;       /* Palm       نخيل */
+  --color-ink: #1c1a17;
+  --color-sand-light: #efe3cc;
+
+  --font-sans: var(--font-inter), var(--font-almarai), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-almarai), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-pearl);
+  color: var(--color-ink);
+}
+
+/* Arabic pages use Almarai first */
+html[dir="rtl"] body {
+  font-family: var(--font-arabic);
+}
+
+body {
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Brand rule: Sadu pattern is for borders, headers and trims — never behind text. */

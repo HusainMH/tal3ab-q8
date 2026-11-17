@@ -1,0 +1,12 @@
+{
+  "name": "TAL3AB Q8 — لا تلعب وحدك",
+  "short_name": "TAL3AB",
+  "description": "Never play alone. لا تلعب وحدك",
+  "start_url": "/ar/home",
+  "display": "standalone",
+  "background_color": "#F6F0E4",
+  "theme_color": "#0B3C49",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

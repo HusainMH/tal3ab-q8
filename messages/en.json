@@ -1,0 +1,101 @@
+{
+  "brand": {
+    "name": "TAL3AB Q8",
+    "tagline": "Never play alone.",
+    "promise": "From the Gulf shore to the padel court — play together."
+  },
+  "common": {
+    "letsPlay": "Let's play",
+    "welcome": "Welcome",
+    "switchLanguage": "عربي",
+    "comingSoon": "Coming soon",
+    "comingInWeek": "We build this in week {week}",
+    "kwd": "KWD",
+    "perPlayer": "per player",
+    "spotsLeft": "{count} left",
+    "join": "Join",
+    "womenOnly": "Women only",
+    "level": "Level",
+    "back": "Back",
+    "notConfigured": "Supabase is not connected yet. Add the keys to .env.local"
+  },
+  "sports": {
+    "football": "Football",
+    "padel": "Padel",
+    "running": "Running",
+    "cycling": "Cycling"
+  },
+  "nav": {
+    "home": "Home",
+    "discover": "Discover",
+    "create": "Create",
+    "groups": "Groups",
+    "me": "Me"
+  },
+  "landing": {
+    "heroTitle": "Missing a player?",
+    "heroSubtitle": "Complete your team in a minute. Find padel partners at your level and join running and cycling groups across Kuwait.",
+    "cta": "Let's play",
+    "featureTeamTitle": "Complete your team",
+    "featureTeamBody": "Post your match and every player pays their share upfront. No chasing money.",
+    "featurePadelTitle": "Padel at your level",
+    "featurePadelBody": "Levels 1 to 7 and open matches that fit you.",
+    "featureGroupsTitle": "Running & cycling groups",
+    "featureGroupsBody": "One calendar for every run, ride and race.",
+    "featureTrustTitle": "Trusted",
+    "featureTrustBody": "Clear prices, real ratings and a reliability badge for every player."
+  },
+  "auth": {
+    "loginTitle": "Welcome! Sign in with your number",
+    "phoneLabel": "Kuwaiti mobile number",
+    "phoneHint": "8 digits, without +965",
+    "sendCode": "Send code",
+    "invalidPhone": "That number isn't valid. It must be an 8-digit Kuwaiti mobile number",
+    "codeTitle": "Enter the code",
+    "codeSentTo": "We sent a code to {phone}",
+    "verify": "Verify",
+    "wrongCode": "Wrong code, try again"
+  },
+  "home": {
+    "title": "Near you",
+    "playTonight": "Play tonight",
+    "empty": "No matches yet. Be the first to post one!"
+  },
+  "discover": {
+    "title": "Discover",
+    "filters": "Filters",
+    "mapView": "Map",
+    "listView": "List"
+  },
+  "create": {
+    "title": "What do you want to create?",
+    "footballMatch": "Football match",
+    "padelMatch": "Open padel match",
+    "groupEvent": "Group run or ride"
+  },
+  "groups": {
+    "title": "Running & cycling groups",
+    "findNearMe": "Find a group near me"
+  },
+  "me": {
+    "title": "Me",
+    "reliability": "Reliable — {percent}% attendance",
+    "levels": "My levels",
+    "logout": "Log out"
+  },
+  "match": { "title": "Match details", "chat": "Match chat" },
+  "venue": { "title": "Venue" },
+  "group": { "title": "Group" },
+  "portal": {
+    "title": "Venue portal",
+    "calendar": "Calendar",
+    "bookings": "Bookings",
+    "payouts": "Daily payout summary"
+  },
+  "admin": {
+    "title": "Team control room",
+    "licences": "Licence reviews",
+    "reports": "Reports",
+    "disputes": "No-show disputes"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "brand": {
+    "name": "TAL3AB Q8",
+    "tagline": "لا تلعب وحدك",
+    "promise": "من سيف البحر لملعب البادل — نلعب سوا."
+  },
+  "common": {
+    "letsPlay": "يلا نلعب",
+    "welcome": "حياك",
+    "switchLanguage": "English",
+    "comingSoon": "قريباً",
+    "comingInWeek": "نبنيه في الأسبوع {week}",
+    "kwd": "د.ك",
+    "perPlayer": "للاعب",
+    "spotsLeft": "باقي {count}",
+    "join": "انضم",
+    "womenOnly": "للسيدات فقط",
+    "level": "المستوى",
+    "back": "رجوع",
+    "notConfigured": "Supabase مو مربوط بعد. أضف المفاتيح في ملف .env.local"
+  },
+  "sports": {
+    "football": "كرة قدم",
+    "padel": "بادل",
+    "running": "الجري",
+    "cycling": "الدراجات"
+  },
+  "nav": {
+    "home": "الرئيسية",
+    "discover": "اكتشف",
+    "create": "أنشئ",
+    "groups": "المجموعات",
+    "me": "حسابي"
+  },
+  "landing": {
+    "heroTitle": "ناقصكم لاعب؟",
+    "heroSubtitle": "كمّل فريقك في دقيقة. لاقي شريك بادل بمستواك، وانضم لمجموعات الجري والدراجات في الكويت.",
+    "cta": "يلا نلعب",
+    "featureTeamTitle": "كمّل فريقك",
+    "featureTeamBody": "انشر مباراتك وكل لاعب يدفع حصته مقدماً. ما في مطاردة فلوس.",
+    "featurePadelTitle": "بادل بمستواك",
+    "featurePadelBody": "مستويات من ١ إلى ٧ ومباريات مفتوحة تناسبك.",
+    "featureGroupsTitle": "مجموعات الجري والدراجات",
+    "featureGroupsBody": "تقويم واحد لكل الجريات والطلعات والسباقات.",
+    "featureTrustTitle": "ثقة",
+    "featureTrustBody": "أسعار واضحة، تقييمات حقيقية، وشارة التزام لكل لاعب."
+  },
+  "auth": {
+    "loginTitle": "حياك! سجّل برقمك",
+    "phoneLabel": "رقم الموبايل الكويتي",
+    "phoneHint": "٨ أرقام بدون +965",
+    "sendCode": "أرسل الرمز",
+    "invalidPhone": "الرقم غير صحيح. لازم يكون رقم موبايل كويتي من ٨ أرقام",
+    "codeTitle": "اكتب الرمز",
+    "codeSentTo": "أرسلنا رمز إلى {phone}",
+    "verify": "تأكيد",
+    "wrongCode": "الرمز غير صحيح، جرّب مرة ثانية"
+  },
+  "home": {
+    "title": "قريب منك",
+    "playTonight": "العب الليلة",
+    "empty": "ما في مباريات بعد. كن أول واحد ينشر مباراة!"
+  },
+  "discover": {
+    "title": "اكتشف",
+    "filters": "الفلاتر",
+    "mapView": "خريطة",
+    "listView": "قائمة"
+  },
+  "create": {
+    "title": "شنو تبي تنشئ؟",
+    "footballMatch": "مباراة كرة قدم",
+    "padelMatch": "مباراة بادل مفتوحة",
+    "groupEvent": "جرية أو طلعة دراجات"
+  },
+  "groups": {
+    "title": "مجموعات الجري والدراجات",
+    "findNearMe": "دوّر مجموعة قريبة مني"
+  },
+  "me": {
+    "title": "حسابي",
+    "reliability": "ملتزم — {percent}٪ حضور",
+    "levels": "مستوياتي",
+    "logout": "تسجيل خروج"
+  },
+  "match": { "title": "تفاصيل المباراة", "chat": "دردشة المباراة" },
+  "venue": { "title": "الملعب" },
+  "group": { "title": "المجموعة" },
+  "portal": {
+    "title": "بوابة الملاعب",
+    "calendar": "التقويم",
+    "bookings": "الحجوزات",
+    "payouts": "ملخص المدفوعات اليومي"
+  },
+  "admin": {
+    "title": "لوحة الفريق",
+    "licences": "مراجعة التراخيص",
+    "reports": "البلاغات",
+    "disputes": "اعتراضات الغياب"
+  }
+}
