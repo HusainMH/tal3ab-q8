@@ -16,15 +16,15 @@ export default async function GroupPage({ params }: { params: Promise<{ locale: 
   return (
     <div>
       <ScreenTitle>{t("group.title")}</ScreenTitle>
-      <section className="rounded-3xl bg-gulf p-6 text-pearl">
+      <section className="rounded-3xl bg-navy-2 p-6 text-cream">
         <h2 className="text-xl font-black uppercase">{pick(g.name, locale)}</h2>
-        <p className="mt-1 text-pearl/80">{t(`sports.${g.sport}`)}</p>
+        <p className="mt-1 text-cream/80">{t(`sports.${g.sport}`)}</p>
         <div className="mt-4 flex gap-2">
           <Badge>{t("discover.going", { count: g.going })}</Badge>
-          {g.womenOnly && <Badge tone="sand">{t("common.womenOnly")}</Badge>}
+          {g.womenOnly && <Badge tone="beige">{t("common.womenOnly")}</Badge>}
         </div>
       </section>
-      <p className="mt-5 text-gulf/80">{pick(g.about, locale)}</p>
+      <p className="mt-5 text-navy/80">{pick(g.about, locale)}</p>
       <div className="mt-2">
         <InfoRow label={t("group.next")}>{formatWhen(g.nextAt, locale)}</InfoRow>
         <InfoRow label={t("group.meetingPoint")}>{pick(g.place, locale)}</InfoRow>
@@ -33,7 +33,7 @@ export default async function GroupPage({ params }: { params: Promise<{ locale: 
         </InfoRow>
         <InfoRow label={t("group.cost")}>{t("discover.free")}</InfoRow>
       </div>
-      {g.sport === "cycling" && <p className="mt-4 text-xs text-sadu">{t("group.safety")}</p>}
+      {g.sport === "cycling" && <p className="mt-4 text-xs text-copper">{t("group.safety")}</p>}
       <RsvpButton />
     </div>
   );

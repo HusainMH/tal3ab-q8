@@ -22,14 +22,14 @@ export function PaymentForm({ total }: { total: string }) {
             aria-pressed={method === m}
             onClick={() => setMethod(m)}
             className={`rounded-2xl px-4 py-4 font-black transition ${
-              method === m ? "bg-gulf text-pearl" : "bg-pearl text-gulf hover:bg-sand-light"
+              method === m ? "bg-navy text-cream" : "bg-cream text-navy hover:bg-beige"
             }`}
           >
             {t(m)}
           </button>
         ))}
       </div>
-      {tried && <p className="mt-4 rounded-xl bg-sand-light p-3 text-sm text-gulf">{t("notConnected")}</p>}
+      {tried && <p className="mt-4 rounded-xl bg-beige p-3 text-sm text-navy">{t("notConnected")}</p>}
 
       <StickyAction>
         <button type="button" onClick={() => setTried(true)} className={`${btn.primary} w-full`}>

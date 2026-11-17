@@ -26,14 +26,14 @@ export function SlotPicker({ venueId, slots }: { venueId: string; slots: Slot[] 
                 onClick={() => setPicked(s.time)}
                 className={`flex w-full items-center justify-between rounded-2xl px-5 py-4 text-start transition ${
                   on
-                    ? "bg-gulf text-pearl"
+                    ? "bg-navy text-cream"
                     : s.booked
-                      ? "cursor-not-allowed bg-pearl/60 text-gulf/35"
-                      : "bg-pearl text-gulf hover:bg-sand-light"
+                      ? "cursor-not-allowed bg-cream/60 text-navy/35"
+                      : "bg-cream text-navy hover:bg-beige"
                 }`}
               >
                 <span className="font-black">{s.label}</span>
-                <span className={`text-sm ${on ? "text-sand" : s.booked ? "" : "text-sadu"}`}>
+                <span className={`text-sm ${on ? "text-peach" : s.booked ? "" : "text-copper"}`}>
                   {s.booked ? t("booked") : s.price}
                 </span>
               </button>

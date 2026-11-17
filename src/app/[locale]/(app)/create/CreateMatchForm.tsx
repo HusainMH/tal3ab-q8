@@ -46,9 +46,9 @@ export function CreateMatchForm({ venues }: { venues: VenueOption[] }) {
 
   if (done) {
     return (
-      <div className="rounded-3xl bg-sand-light p-6 text-center">
-        <p className="text-xl font-black text-gulf">{t("create.doneTitle")}</p>
-        <p className="mt-2 text-sm text-gulf/70">{t("create.doneBody")}</p>
+      <div className="rounded-3xl bg-beige p-6 text-center">
+        <p className="text-xl font-black text-navy">{t("create.doneTitle")}</p>
+        <p className="mt-2 text-sm text-navy/70">{t("create.doneBody")}</p>
         <button onClick={() => setDone(false)} className={`${btn.small} mt-4`}>
           {t("common.back")}
         </button>
@@ -125,20 +125,20 @@ export function CreateMatchForm({ venues }: { venues: VenueOption[] }) {
           <option value="link">{t("create.link")}</option>
         </select>
       </div>
-      <label className="flex items-center gap-3 rounded-2xl bg-pearl px-4 py-3.5 text-gulf">
+      <label className="flex items-center gap-3 rounded-2xl bg-cream px-4 py-3.5 text-navy">
         <input
           type="checkbox"
           checked={womenOnly}
           onChange={(e) => setWomenOnly(e.target.checked)}
-          className="h-5 w-5 accent-turquoise"
+          className="h-5 w-5 accent-teal"
         />
         {t("common.womenOnly")}
       </label>
 
-      <p className="text-sm text-gulf/70">
+      <p className="text-sm text-navy/70">
         {t("create.summary", { spots, price: formatKwd(price || 0, locale) })}
       </p>
-      {error && <p className="text-sm font-bold text-sadu">{error}</p>}
+      {error && <p className="text-sm font-bold text-copper">{error}</p>}
 
       <StickyAction>
         <button type="submit" className={`${btn.primary} w-full`}>

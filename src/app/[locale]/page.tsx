@@ -12,16 +12,16 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
   const b = await getTranslations("brand");
 
   const features = [
-    { title: t("featureTeamTitle"), body: t("featureTeamBody"), color: "bg-palm" },
-    { title: t("featurePadelTitle"), body: t("featurePadelBody"), color: "bg-turquoise" },
-    { title: t("featureGroupsTitle"), body: t("featureGroupsBody"), color: "bg-sadu" },
-    { title: t("featureTrustTitle"), body: t("featureTrustBody"), color: "bg-sand" },
+    { title: t("featureTeamTitle"), body: t("featureTeamBody"), color: "bg-teal" },
+    { title: t("featurePadelTitle"), body: t("featurePadelBody"), color: "bg-teal" },
+    { title: t("featureGroupsTitle"), body: t("featureGroupsBody"), color: "bg-copper" },
+    { title: t("featureTrustTitle"), body: t("featureTrustBody"), color: "bg-peach" },
   ];
 
   return (
     <main className="min-h-dvh">
       <SaduBorder />
-      <section className="bg-gulf text-pearl">
+      <section className="bg-navy text-cream">
         <header className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
           <Wordmark dark size={22} />
           <LanguageSwitch />
@@ -30,14 +30,14 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
         <div className="mx-auto grid max-w-5xl items-center gap-10 px-4 pb-16 pt-8 md:grid-cols-2">
           <div>
             <h1 className="text-5xl font-black leading-tight md:text-6xl">{t("heroTitle")}</h1>
-            <p className="mt-4 text-lg text-pearl/85">{t("heroSubtitle")}</p>
+            <p className="mt-4 text-lg text-cream/85">{t("heroSubtitle")}</p>
             <Link
               href="/home"
-              className="mt-8 inline-block rounded-full bg-sadu px-8 py-3 text-lg font-bold text-pearl shadow-lg hover:brightness-110"
+              className="mt-8 inline-block rounded-full bg-teal px-8 py-3 text-lg font-bold text-white shadow-lg hover:brightness-110"
             >
               {t("cta")}
             </Link>
-            <p className="mt-6 text-sand">
+            <p className="mt-6 text-peach">
               {b("tagline")}
             </p>
           </div>
@@ -52,13 +52,13 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
         {features.map((f) => (
           <article key={f.title} className="rounded-2xl bg-white p-6 shadow-sm">
             <span className={`mb-3 block h-2 w-10 rounded-full ${f.color}`} />
-            <h2 className="text-xl font-bold text-gulf">{f.title}</h2>
-            <p className="mt-2 text-ink/75">{f.body}</p>
+            <h2 className="text-xl font-bold text-navy">{f.title}</h2>
+            <p className="mt-2 text-navy/75">{f.body}</p>
           </article>
         ))}
       </section>
 
-      <footer className="pb-10 text-center text-sm text-ink/60">{b("promise")}</footer>
+      <footer className="pb-10 text-center text-sm text-navy/60">{b("promise")}</footer>
     </main>
   );
 }

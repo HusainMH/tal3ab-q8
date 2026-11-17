@@ -53,12 +53,25 @@ tal3ab-q8/
 └── scripts/check-migrations.mjs  ← proves the database rules work
 ```
 
-### Brand
-Colours are in `src/app/globals.css` — use them as `bg-gulf`, `text-sadu`,
-`bg-pearl`, `border-sand`, `bg-turquoise`, `bg-palm`.
+### Colours & fonts
+Colours come from the **Frontend Design boards** (exact values read from the PDF)
+and live in `src/app/globals.css`. Use them as Tailwind classes:
+
+| Class | Colour | Used for |
+|---|---|---|
+| `navy` | #0B1D3F | header, titles, dark buttons |
+| `navy-2` | #122D52 | match hero card |
+| `teal` | #00B3A6 | main buttons, active tab, avatars |
+| `copper` | #C1784A | prices, "spots left" badges |
+| `peach` | #E9B27E | "Q8" in the header |
+| `cream` | #F9F6F0 | cards and input fields |
+| `beige` | #F1E5D3 | big hero cards |
+| `muted` | #66758A | small grey text |
+
+Change a colour once in `globals.css` and every page follows.
 Fonts: **Inter** (English) and **Almarai** (Arabic), loaded automatically.
-The logo in `src/components/brand/StarLogo.tsx` is a code-drawn stand-in —
-replace it with the designer's final SVG files when you have them.
+The star logo in `src/components/brand/StarLogo.tsx` (used on the public
+landing page) is a code-drawn stand-in from the brand guide.
 
 ---
 

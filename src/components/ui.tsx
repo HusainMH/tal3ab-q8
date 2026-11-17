@@ -6,34 +6,34 @@ import { Link } from "@/i18n/navigation";
 
 export const btn = {
   primary:
-    "inline-flex items-center justify-center rounded-full bg-turquoise px-6 py-3 text-sm font-black uppercase tracking-wide text-white shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50",
-  dark: "inline-flex items-center justify-center rounded-full bg-gulf px-5 py-2.5 text-xs font-black uppercase tracking-wide text-pearl hover:brightness-125",
+    "inline-flex items-center justify-center rounded-full bg-teal px-6 py-3 text-sm font-black uppercase tracking-wide text-white shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50",
+  dark: "inline-flex items-center justify-center rounded-full bg-navy px-5 py-2.5 text-xs font-black uppercase tracking-wide text-cream hover:brightness-125",
   small:
-    "inline-flex items-center justify-center rounded-full bg-turquoise px-5 py-2 text-xs font-black uppercase tracking-wide text-white hover:brightness-110",
+    "inline-flex items-center justify-center rounded-full bg-teal px-5 py-2 text-xs font-black uppercase tracking-wide text-white hover:brightness-110",
 };
 
 export function ScreenTitle({ children, action }: { children: React.ReactNode; action?: React.ReactNode }) {
   return (
     <div className="mb-5 flex items-center justify-between gap-3">
-      <h1 className="text-2xl font-black text-gulf">{children}</h1>
+      <h1 className="text-2xl font-black text-navy">{children}</h1>
       {action}
     </div>
   );
 }
 
 export function Label({ children }: { children: React.ReactNode }) {
-  return <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-gulf/60">{children}</p>;
+  return <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-muted">{children}</p>;
 }
 
 export const fieldClass =
-  "w-full appearance-none rounded-2xl bg-pearl px-4 py-3.5 text-base text-gulf outline-none ring-turquoise focus:ring-2";
+  "w-full appearance-none rounded-2xl bg-cream px-4 py-3.5 text-base text-navy outline-none ring-teal focus:ring-2";
 
 /** "WHEN — Fri 20 Nov | 8:30 PM" style row with a divider */
 export function InfoRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="border-b border-gulf/10 py-3.5">
+    <div className="border-b border-line py-3.5">
       <Label>{label}</Label>
-      <div className="font-bold text-gulf">{children}</div>
+      <div className="font-bold text-navy">{children}</div>
     </div>
   );
 }
@@ -41,15 +41,15 @@ export function InfoRow({ label, children }: { label: string; children: React.Re
 /** "Matches played ........ 24" */
 export function StatRow({ label, value }: { label: string; value: React.ReactNode }) {
   return (
-    <div className="flex items-center justify-between border-b border-gulf/10 py-4">
-      <span className="text-gulf/60">{label}</span>
-      <span className="font-black text-gulf">{value}</span>
+    <div className="flex items-center justify-between border-b border-line py-4">
+      <span className="text-muted">{label}</span>
+      <span className="font-black text-navy">{value}</span>
     </div>
   );
 }
 
 export function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`rounded-2xl bg-pearl p-5 ${className}`}>{children}</div>;
+  return <div className={`rounded-2xl bg-cream p-5 ${className}`}>{children}</div>;
 }
 
 export function Chip({
@@ -67,7 +67,7 @@ export function Chip({
       onClick={onClick}
       aria-pressed={active}
       className={`shrink-0 rounded-full px-5 py-2 text-sm font-bold transition ${
-        active ? "bg-gulf text-pearl" : "bg-pearl text-gulf hover:bg-sand-light"
+        active ? "bg-navy text-cream" : "bg-cream text-navy hover:bg-beige"
       }`}
     >
       {children}
@@ -78,17 +78,17 @@ export function Chip({
 export function Avatar({ text, size = "md" }: { text: string; size?: "md" | "lg" }) {
   const s = size === "lg" ? "h-20 w-20 text-2xl" : "h-14 w-14 text-xl";
   return (
-    <span className={`grid shrink-0 place-items-center rounded-full bg-turquoise font-black text-white ${s}`}>
+    <span className={`grid shrink-0 place-items-center rounded-full bg-teal font-black text-white ${s}`}>
       {text}
     </span>
   );
 }
 
-export function Badge({ children, tone = "sadu" }: { children: React.ReactNode; tone?: "sadu" | "gulf" | "sand" }) {
+export function Badge({ children, tone = "copper" }: { children: React.ReactNode; tone?: "copper" | "navy" | "beige" }) {
   const tones = {
-    sadu: "bg-sadu text-pearl",
-    gulf: "bg-gulf text-pearl",
-    sand: "bg-sand-light text-sadu",
+    copper: "bg-copper text-cream",
+    navy: "bg-navy text-cream",
+    beige: "bg-beige text-copper",
   };
   return (
     <span className={`inline-block rounded-full px-4 py-1.5 text-xs font-black uppercase tracking-wide ${tones[tone]}`}>
@@ -113,12 +113,12 @@ export function StickyAction({ children }: { children: React.ReactNode }) {
 }
 
 export function SampleNote({ text }: { text: string }) {
-  return <p className="mb-4 rounded-xl bg-sand-light px-3 py-2 text-xs text-gulf/80">{text}</p>;
+  return <p className="mb-4 rounded-xl bg-beige px-3 py-2 text-xs text-navy/80">{text}</p>;
 }
 
 export function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href} className="text-sm font-bold text-turquoise hover:underline">
+    <Link href={href} className="text-sm font-bold text-teal hover:underline">
       {children}
     </Link>
   );

@@ -17,14 +17,14 @@ export default async function CoachesPage({ params }: { params: Promise<{ locale
         {coaches.map((c) => {
           const name = pick(c.name, locale);
           return (
-            <li key={c.id} className="flex gap-4 rounded-2xl bg-pearl p-5">
+            <li key={c.id} className="flex gap-4 rounded-2xl bg-cream p-5">
               <Avatar text={name.replace(/^(Coach|الكوتش)\s*/, "").charAt(0)} />
               <div>
-                <p className="font-black text-gulf">{name}</p>
-                <p className="mt-1 text-xs text-gulf/60">
+                <p className="font-black text-navy">{name}</p>
+                <p className="mt-1 text-xs text-muted">
                   {pick(c.speciality, locale)} | {pick(c.area, locale)}
                 </p>
-                <p className="mt-2 text-sm font-bold text-sadu">
+                <p className="mt-2 text-sm font-bold text-copper">
                   {t("coaches.perSession", { price: formatKwd(c.price, locale) })}
                 </p>
                 <button disabled className={`${btn.dark} mt-3 disabled:opacity-60`}>

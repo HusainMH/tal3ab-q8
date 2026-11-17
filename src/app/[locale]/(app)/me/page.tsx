@@ -18,16 +18,16 @@ export default async function MePage({ params }: { params: Promise<{ locale: str
       <div className="flex items-center gap-4">
         <Avatar text={me.initials} size="lg" />
         <div>
-          <p className="text-xl font-black text-gulf">
+          <p className="text-xl font-black text-navy">
             <bdi>{me.name}</bdi>
           </p>
-          <p className="text-sm text-gulf/60">
+          <p className="text-sm text-muted">
             {pick(me.area, locale)} | {t(`sports.${me.mainSport}`)}
           </p>
         </div>
       </div>
       <div className="mt-5">
-        <Badge tone="gulf">
+        <Badge tone="navy">
           {r.percent === null ? t("me.newPlayer") : t("me.reliableBadge", { percent: r.percent })}
         </Badge>
       </div>
@@ -41,10 +41,10 @@ export default async function MePage({ params }: { params: Promise<{ locale: str
       </div>
 
       <div className="mt-6 flex flex-wrap gap-4">
-        <Link href="/onboarding" className="text-sm font-bold text-turquoise">
+        <Link href="/onboarding" className="text-sm font-bold text-teal">
           {t("me.edit")}
         </Link>
-        <Link href="/portal" className="text-sm font-bold text-gulf/60">
+        <Link href="/portal" className="text-sm font-bold text-muted">
           {t("me.venueOwner")}
         </Link>
       </div>

@@ -27,7 +27,7 @@ export function OnboardingForm({ areas }: { areas: string[] }) {
   return (
     <form onSubmit={submit} className="space-y-6">
       <section>
-        <h2 className="mb-3 text-lg font-black text-gulf">{t("onboarding.chooseSports")}</h2>
+        <h2 className="mb-3 text-lg font-black text-navy">{t("onboarding.chooseSports")}</h2>
         <div className="grid grid-cols-2 gap-3">
           {SPORTS.map((s) => {
             const on = picked.includes(s);
@@ -41,7 +41,7 @@ export function OnboardingForm({ areas }: { areas: string[] }) {
                   setError(false);
                 }}
                 className={`h-24 rounded-2xl px-4 text-start text-base font-black transition ${
-                  on ? "bg-gulf text-pearl" : "bg-pearl text-gulf hover:bg-sand-light"
+                  on ? "bg-navy text-cream" : "bg-cream text-navy hover:bg-beige"
                 }`}
               >
                 {t(`sports.${s}`)}
@@ -49,7 +49,7 @@ export function OnboardingForm({ areas }: { areas: string[] }) {
             );
           })}
         </div>
-        {error && <p className="mt-2 text-sm font-bold text-sadu">{t("onboarding.pickOne")}</p>}
+        {error && <p className="mt-2 text-sm font-bold text-copper">{t("onboarding.pickOne")}</p>}
       </section>
 
       <div>
@@ -70,7 +70,7 @@ export function OnboardingForm({ areas }: { areas: string[] }) {
             </option>
           ))}
         </select>
-        {picked.includes("padel") && <p className="mt-2 text-xs text-gulf/60">{t("onboarding.padelQuiz")}</p>}
+        {picked.includes("padel") && <p className="mt-2 text-xs text-muted">{t("onboarding.padelQuiz")}</p>}
       </div>
 
       <StickyAction>

@@ -47,10 +47,10 @@ export function PhoneLogin() {
 
   return (
     <div>
-      <h2 className="text-xl font-black text-gulf">
+      <h2 className="text-xl font-black text-navy">
         {step === "phone" ? t("auth.welcomeBack") : t("auth.codeTitle")}
       </h2>
-      <p className="mt-1 text-gulf/60">
+      <p className="mt-1 text-muted">
         {step === "phone" ? t("auth.subtitle") : t("auth.codeSentTo", { phone: e164 ?? "" })}
       </p>
 
@@ -93,8 +93,8 @@ export function PhoneLogin() {
         </form>
       )}
 
-      {error && <p className="mt-4 text-sm font-bold text-sadu">{error}</p>}
-      <p className="mt-8 text-sm leading-relaxed text-gulf/60">{t("auth.terms")}</p>
+      {error && <p className="mt-4 text-sm font-bold text-copper">{error}</p>}
+      <p className="mt-8 text-sm leading-relaxed text-muted">{t("auth.terms")}</p>
     </div>
   );
 }

@@ -2,9 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
-import { Wordmark } from "./brand/StarLogo";
-import { SaduBorder } from "./brand/SaduBorder";
-import { LanguageSwitch } from "./LanguageSwitch";
+import { DesignHeader } from "./DesignHeader";
 
 /** Tab bar from the Frontend Design boards: Explore · Play · Groups · Activity · Me */
 const tabs = [
@@ -21,21 +19,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-xl flex-col bg-white shadow-sm">
-      <header className="overflow-hidden rounded-b-3xl bg-gulf text-pearl">
-        <SaduBorder />
-        <div className="flex items-start justify-between px-5 pb-6 pt-4">
-          <Link href="/home" className="space-y-1">
-            <Wordmark dark size={22} />
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-pearl/70">{t("brand.tagline")}</p>
-          </Link>
-          <LanguageSwitch />
-        </div>
-      </header>
+      <DesignHeader />
 
       <main className="flex-1 px-5 pb-28 pt-6">{children}</main>
 
       <nav className="fixed inset-x-0 bottom-0 z-20 mx-auto max-w-xl px-3 pb-3">
-        <ul className="grid grid-cols-5 rounded-2xl bg-[#eef0f0] shadow-sm">
+        <ul className="grid grid-cols-5 rounded-2xl bg-navbar shadow-sm">
           {tabs.map((tab) => {
             const active = tab.match.some((p) => pathname === p || pathname.startsWith(p + "/"));
             const Icon = tab.icon;
@@ -45,7 +34,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   href={tab.href}
                   aria-current={active ? "page" : undefined}
                   className={`flex flex-col items-center gap-1 py-2.5 text-[11px] font-bold ${
-                    active ? "text-turquoise" : "text-gulf/55"
+                    active ? "text-teal" : "text-muted"
                   }`}
                 >
                   <Icon />

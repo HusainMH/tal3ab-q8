@@ -10,19 +10,19 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
   const s = await getTranslations("sports");
 
   const sports = [
-    { title: s("football"), sub: t("footballSub"), href: "/discover?sport=football", bar: "bg-palm" },
-    { title: s("padel"), sub: t("padelSub"), href: "/discover?sport=padel", bar: "bg-turquoise" },
-    { title: t("runCycle"), sub: t("runCycleSub"), href: "/groups", bar: "bg-sadu" },
-    { title: t("coaches"), sub: t("coachesSub"), href: "/coaches", bar: "bg-sand" },
+    { title: s("football"), sub: t("footballSub"), href: "/discover?sport=football", bar: "bg-teal" },
+    { title: s("padel"), sub: t("padelSub"), href: "/discover?sport=padel", bar: "bg-teal" },
+    { title: t("runCycle"), sub: t("runCycleSub"), href: "/groups", bar: "bg-copper" },
+    { title: t("coaches"), sub: t("coachesSub"), href: "/coaches", bar: "bg-peach" },
   ];
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-black text-gulf">{t("title")}</h1>
+      <h1 className="text-2xl font-black text-navy">{t("title")}</h1>
 
-      <section className="rounded-3xl bg-sand-light p-6">
-        <h2 className="text-2xl font-black uppercase text-gulf">{t("heroTitle")}</h2>
-        <p className="mt-3 text-lg leading-relaxed text-gulf">
+      <section className="rounded-3xl bg-beige p-6">
+        <h2 className="text-2xl font-black uppercase text-navy">{t("heroTitle")}</h2>
+        <p className="mt-3 text-lg leading-relaxed text-navy">
           {t("line1")}
           <br />
           {t("line2")}
@@ -37,12 +37,11 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
           <li key={x.href}>
             <Link
               href={x.href}
-              className="flex items-center gap-4 rounded-2xl bg-pearl px-5 py-4 transition hover:bg-sand-light"
+              className="flex items-center gap-4 rounded-2xl bg-cream px-5 py-4 transition hover:bg-beige"
             >
-              <span className={`h-9 w-1.5 rounded-full ${x.bar}`} aria-hidden />
               <span>
-                <span className="block font-black uppercase text-gulf">{x.title}</span>
-                <span className="text-sm text-gulf/60">{x.sub}</span>
+                <span className="block font-black uppercase text-navy">{x.title}</span>
+                <span className="text-sm text-muted">{x.sub}</span>
               </span>
             </Link>
           </li>

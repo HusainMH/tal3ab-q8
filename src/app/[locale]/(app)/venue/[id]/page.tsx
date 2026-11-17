@@ -17,17 +17,17 @@ export default async function VenuePage({ params }: { params: Promise<{ locale: 
   return (
     <div>
       <ScreenTitle>{t("venue.title")}</ScreenTitle>
-      <section className="rounded-3xl bg-sand-light p-6">
-        <span className="mb-2 inline-block rounded-full bg-white px-3 py-1 text-[11px] font-bold text-palm">
+      <section className="rounded-3xl bg-beige p-6">
+        <span className="mb-2 inline-block rounded-full bg-white px-3 py-1 text-[11px] font-bold text-teal">
           ✓ {t("venue.verified")}
         </span>
-        <h2 className="text-2xl font-black uppercase leading-tight text-gulf">{pick(v.name, locale)}</h2>
+        <h2 className="text-2xl font-black uppercase leading-tight text-navy">{pick(v.name, locale)}</h2>
       </section>
-      <p className="mt-4 text-gulf/60">
+      <p className="mt-4 text-muted">
         {[t(`sports.${v.sport}`), ...v.facilities.map((f) => t(`venue.f_${f}`))].join(" | ")}
       </p>
 
-      <h3 className="mb-3 mt-6 text-sm font-black uppercase tracking-wider text-gulf">{t("venue.slots")}</h3>
+      <h3 className="mb-3 mt-6 text-sm font-black uppercase tracking-wider text-navy">{t("venue.slots")}</h3>
       <SlotPicker
         venueId={v.id}
         slots={v.slots.map((s) => ({

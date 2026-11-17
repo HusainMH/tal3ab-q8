@@ -23,22 +23,22 @@ export default async function PlayPage({ params }: { params: Promise<{ locale: s
         {t("play.title")}
       </ScreenTitle>
       <SampleNote text={t("common.sampleData")} />
-      <h2 className="mb-3 text-sm font-black uppercase tracking-wider text-gulf">{t("play.upcoming")}</h2>
+      <h2 className="mb-3 text-sm font-black uppercase tracking-wider text-navy">{t("play.upcoming")}</h2>
       <ul className="space-y-3">
         {mine.map((m) => (
           <li key={m.id}>
-            <Link href={`/match/${m.id}`} className="block rounded-2xl bg-gulf p-5 text-pearl">
+            <Link href={`/match/${m.id}`} className="block rounded-2xl bg-navy p-5 text-cream">
               <p className="font-black uppercase">{pick(m.title, locale)}</p>
-              <p className="mt-1 text-sm text-pearl/75">
+              <p className="mt-1 text-sm text-cream/75">
                 {formatWhen(m.startsAt, locale)} | {pick(m.venue, locale)}
               </p>
-              <p className="mt-3 text-xs font-bold text-sand">{t("play.paid")}</p>
+              <p className="mt-3 text-xs font-bold text-peach">{t("play.paid")}</p>
             </Link>
           </li>
         ))}
       </ul>
-      <div className="mt-6 rounded-2xl bg-pearl p-5">
-        <p className="font-bold text-gulf">{t("play.bookCourt")}</p>
+      <div className="mt-6 rounded-2xl bg-cream p-5">
+        <p className="font-bold text-navy">{t("play.bookCourt")}</p>
         <div className="mt-3 flex gap-2">
           <Link href="/venue/v1" className={btn.dark}>
             {t("sports.football")}

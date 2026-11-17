@@ -6,15 +6,18 @@
 export const toFils = (kwd: number) => Math.round(kwd * 1000);
 export const toKwd = (fils: number) => fils / 1000;
 
-/** "2 د.ك" or "4.500 KWD" — 3 decimals only when needed (PRD §9). */
+/** "3.500 KWD" / "٣٫٥٠٠ د.ك." — always 3 decimals, like the Frontend Design boards. */
 export function formatKwd(kwd: number, locale: string = "ar") {
-  const whole = toFils(kwd) % 1000 === 0;
-  return new Intl.NumberFormat(locale === "ar" ? "ar-KW" : "en-KW", {
-    style: "currency",
-    currency: "KWD",
-    minimumFractionDigits: whole ? 0 : 3,
-    maximumFractionDigits: 3,
-  }).format(kwd);
+  if (locale === "ar") {
+    return new Intl.NumberFormat("ar-KW", {
+      style: "currency",
+      currency: "KWD",
+      minimumFractionDigits: 3,
+      maximumFractionDigits: 3,
+    }).format(kwd);
+  }
+  const n = new Intl.NumberFormat("en-US", { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(kwd);
+  return `${n} KWD`;
 }
 
 /**

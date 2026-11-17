@@ -28,21 +28,21 @@ export default async function MatchPage({ params }: { params: Promise<{ locale: 
     <div>
       <ScreenTitle>{t("match.title")}</ScreenTitle>
 
-      <section className="rounded-3xl bg-gulf p-6 text-pearl">
+      <section className="rounded-3xl bg-navy-2 p-6 text-cream">
         <h2 className="text-xl font-black uppercase">{pick(m.title, locale)}</h2>
-        <p className="mt-1 text-pearl/80">
+        <p className="mt-1 text-cream/80">
           {formatFormat(m.format)} | {level}
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           <Badge>{left > 0 ? t("match.spotsLeft", { count: left }) : t("match.full")}</Badge>
-          {m.womenOnly && <Badge tone="sand">{t("common.womenOnly")}</Badge>}
+          {m.womenOnly && <Badge tone="beige">{t("common.womenOnly")}</Badge>}
         </div>
       </section>
 
       <div className="mt-2">
         <InfoRow label={t("match.when")}>{formatWhen(m.startsAt, locale)}</InfoRow>
         <InfoRow label={t("match.where")}>
-          <Link href={`/venue/${m.venueId}`} className="underline decoration-turquoise underline-offset-4">
+          <Link href={`/venue/${m.venueId}`} className="underline decoration-teal underline-offset-4">
             {pick(m.venue, locale)}
           </Link>
         </InfoRow>
@@ -53,7 +53,7 @@ export default async function MatchPage({ params }: { params: Promise<{ locale: 
           <bdi>{m.organiser.name}</bdi> | {t("match.reliable", { percent: m.organiser.reliability })}
         </InfoRow>
       </div>
-      <p className="mt-4 text-xs text-gulf/60">{t("match.policy")}</p>
+      <p className="mt-4 text-xs text-muted">{t("match.policy")}</p>
 
       <StickyAction>
         <Link href={`/pay/${m.id}`} className={`${btn.primary} w-full`}>

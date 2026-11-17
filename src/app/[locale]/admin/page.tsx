@@ -24,12 +24,12 @@ export default async function AdminPage({ params }: { params: Promise<{ locale: 
         <Wordmark dark size={20} />
       </header>
       <main className="mx-auto max-w-5xl p-6">
-        <h1 className="mb-6 text-3xl font-black text-gulf">{t("title")}</h1>
+        <h1 className="mb-6 text-3xl font-black text-navy">{t("title")}</h1>
         <div className="grid gap-4 md:grid-cols-3">
           {cards.map((c) => (
-            <div key={c} className="rounded-2xl border-t-4 border-gulf bg-white p-6 shadow-sm">
-              <h2 className="font-bold text-gulf">{c}</h2>
-              <p dir="ltr" className="mt-2 text-sm text-ink/50">week 11–12</p>
+            <div key={c} className="rounded-2xl border-t-4 border-navy bg-white p-6 shadow-sm">
+              <h2 className="font-bold text-navy">{c}</h2>
+              <p dir="ltr" className="mt-2 text-sm text-navy/50">week 11–12</p>
             </div>
           ))}
         </div>

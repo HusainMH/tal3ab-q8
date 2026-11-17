@@ -46,9 +46,10 @@ describe("money", () => {
     expect(share).toBe(3.334);
     expect(toFils(share) * 3).toBeGreaterThanOrEqual(toFils(10));
   });
-  it("formats whole dinars without decimals and others with 3", () => {
-    expect(formatKwd(2, "en")).toMatch(/2(?![.,]\d)/);
-    expect(formatKwd(4.5, "en")).toMatch(/4\.500/);
+  it("formats like the design boards: 3 decimals, KWD after the number", () => {
+    expect(formatKwd(3.5, "en")).toBe("3.500 KWD");
+    expect(formatKwd(20, "en")).toBe("20.000 KWD");
+    expect(formatKwd(0, "en")).toBe("0.000 KWD");
   });
 });
 

@@ -20,10 +20,10 @@ export type DiscoverItem = {
 };
 
 const bar: Record<Sport, string> = {
-  football: "bg-palm",
-  padel: "bg-turquoise",
-  running: "bg-sadu",
-  cycling: "bg-gulf",
+  football: "bg-teal",
+  padel: "bg-teal",
+  running: "bg-teal",
+  cycling: "bg-teal",
 };
 
 const SPORT_FILTERS: Sport[] = ["football", "padel", "running", "cycling"];
@@ -84,9 +84,9 @@ export function DiscoverList({ items, initialSport }: { items: DiscoverItem[]; i
       </div>
 
       {shown.length === 0 ? (
-        <div className="rounded-2xl bg-pearl p-6 text-center">
-          <p className="text-gulf/70">{t("discover.empty")}</p>
-          <button onClick={clear} className="mt-3 text-sm font-bold text-turquoise">
+        <div className="rounded-2xl bg-cream p-6 text-center">
+          <p className="text-navy/70">{t("discover.empty")}</p>
+          <button onClick={clear} className="mt-3 text-sm font-bold text-teal">
             {t("discover.clear")}
           </button>
         </div>
@@ -94,20 +94,20 @@ export function DiscoverList({ items, initialSport }: { items: DiscoverItem[]; i
         <ul className="space-y-3">
           {shown.map((i) => (
             <li key={i.id}>
-              <Link href={i.href} className="flex gap-4 rounded-2xl bg-pearl p-5 transition hover:bg-sand-light">
+              <Link href={i.href} className="flex gap-4 rounded-2xl bg-cream p-5 transition hover:bg-beige">
                 <span className={`h-12 w-1.5 shrink-0 rounded-full ${bar[i.sport]}`} aria-hidden />
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center justify-between gap-2">
-                    <span className="font-black uppercase text-gulf">{i.heading}</span>
+                    <span className="font-black uppercase text-navy">{i.heading}</span>
                     {i.womenOnly && (
-                      <span className="shrink-0 rounded-full bg-sand-light px-2.5 py-0.5 text-[11px] font-bold text-sadu">
+                      <span className="shrink-0 rounded-full bg-beige px-2.5 py-0.5 text-[11px] font-bold text-copper">
                         {t("common.womenOnly")}
                       </span>
                     )}
                   </span>
-                  <span className="mt-1 block text-sm text-gulf/60">{i.place}</span>
-                  <span className="mt-2 block text-sm text-gulf">{i.when}</span>
-                  <span className="mt-2 block text-sm font-bold text-sadu">{i.meta}</span>
+                  <span className="mt-1 block text-sm text-muted">{i.place}</span>
+                  <span className="mt-2 block text-sm text-navy">{i.when}</span>
+                  <span className="mt-2 block text-sm font-bold text-copper">{i.meta}</span>
                 </span>
               </Link>
             </li>

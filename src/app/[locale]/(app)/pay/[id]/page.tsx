@@ -48,10 +48,10 @@ export default async function PayPage({
   return (
     <div>
       <ScreenTitle>{t("pay.title")}</ScreenTitle>
-      <h2 className="mb-3 text-lg font-black text-gulf">{t("pay.yourMatch")}</h2>
-      <div className="rounded-2xl bg-pearl p-5">
-        <p className="font-black text-gulf">{title}</p>
-        <p className="mt-2 text-gulf/60">{when}</p>
+      <h2 className="mb-3 text-lg font-black text-navy">{t("pay.yourMatch")}</h2>
+      <div className="rounded-2xl bg-cream p-5">
+        <p className="font-black text-navy">{title}</p>
+        <p className="mt-2 text-muted">{when}</p>
       </div>
 
       <dl className="mt-4">
@@ -60,15 +60,15 @@ export default async function PayPage({
           [t("pay.fee"), fee],
           [t("pay.total"), share + fee],
         ].map(([label, amount]) => (
-          <div key={label as string} className="flex items-center justify-between border-b border-gulf/10 py-4">
-            <dt className="text-gulf/60">{label}</dt>
-            <dd className="font-black text-gulf">
+          <div key={label as string} className="flex items-center justify-between border-b border-line py-4">
+            <dt className="text-muted">{label}</dt>
+            <dd className="font-black text-navy">
               {formatKwd(amount as number, locale)}
             </dd>
           </div>
         ))}
       </dl>
-      <p className="mt-3 text-xs text-gulf/60">{t("match.policy")}</p>
+      <p className="mt-3 text-xs text-muted">{t("match.policy")}</p>
 
       <PaymentForm total={formatKwd(share + fee, locale)} />
     </div>
