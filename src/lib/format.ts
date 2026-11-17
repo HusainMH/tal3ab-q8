@@ -1,0 +1,48 @@
+/**
+ * Keeps a left-to-right snippet ("5×5", "3–4", "+965") in the right order
+ * inside Arabic sentences (Unicode "isolate" marks — invisible on screen).
+ */
+export const ltr = (s: string) => `⁦${s}⁩`;
+
+/** "5v5" → "5×5" (the brand guide's style) */
+export const formatFormat = (f: string) => ltr(f.replace("v", "×"));
+
+/** [3, 4] → "3–4" */
+export const formatRange = ([a, b]: [number, number]) => ltr(`${a}–${b}`);
+
+/** Dates in Kuwait time, in the player's language: "Today 8:30 PM" / "اليوم ٨:٣٠ م". */
+const TZ = "Asia/Kuwait";
+const intlLocale = (locale: string) => (locale === "ar" ? "ar-KW" : "en-GB");
+
+function kuwaitDayNumber(d: Date) {
+  return Math.floor((d.getTime() + 3 * 3600_000) / 86_400_000);
+}
+
+export function formatTime(iso: string, locale: string) {
+  return new Intl.DateTimeFormat(locale === "ar" ? "ar-KW" : "en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: TZ,
+  }).format(new Date(iso));
+}
+
+export function formatWhen(iso: string, locale: string, now = new Date()) {
+  const d = new Date(iso);
+  const diff = kuwaitDayNumber(d) - kuwaitDayNumber(now);
+  const time = formatTime(iso, locale);
+  if (diff === 0) return `${locale === "ar" ? "اليوم" : "Today"} ${time}`;
+  if (diff === 1) return `${locale === "ar" ? "بكرة" : "Tomorrow"} ${time}`;
+  const day = new Intl.DateTimeFormat(intlLocale(locale), {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    timeZone: TZ,
+  }).format(d);
+  return `${day} | ${time}`;
+}
+
+/** "20:00" → "8:00 PM" / "٨:٠٠ م" */
+export function formatClock(hhmm: string, locale: string) {
+  const [h, m] = hhmm.split(":").map(Number);
+  return formatTime(new Date(Date.UTC(2026, 0, 1, h - 3, m)).toISOString(), locale);
+}

@@ -6,18 +6,15 @@
   },
   "common": {
     "letsPlay": "يلا نلعب",
-    "welcome": "حياك",
     "switchLanguage": "English",
-    "comingSoon": "قريباً",
-    "comingInWeek": "نبنيه في الأسبوع {week}",
     "kwd": "د.ك",
+    "km": "كم",
     "perPlayer": "للاعب",
-    "spotsLeft": "باقي {count}",
-    "join": "انضم",
     "womenOnly": "للسيدات فقط",
     "level": "المستوى",
     "back": "رجوع",
-    "notConfigured": "Supabase مو مربوط بعد. أضف المفاتيح في ملف .env.local"
+    "notConfigured": "Supabase مو مربوط بعد. أضف المفاتيح في ملف .env.local",
+    "sampleData": "بيانات تجريبية — المباريات الحقيقية تطلع بعد ربط Supabase."
   },
   "sports": {
     "football": "كرة قدم",
@@ -25,11 +22,16 @@
     "running": "الجري",
     "cycling": "الدراجات"
   },
+  "levels": {
+    "beginner": "مبتدئ",
+    "intermediate": "متوسط",
+    "advanced": "متقدم"
+  },
   "nav": {
-    "home": "الرئيسية",
-    "discover": "اكتشف",
-    "create": "أنشئ",
+    "explore": "اكتشف",
+    "play": "العب",
     "groups": "المجموعات",
+    "activity": "النشاط",
     "me": "حسابي"
   },
   "landing": {
@@ -45,52 +47,176 @@
     "featureTrustTitle": "ثقة",
     "featureTrustBody": "أسعار واضحة، تقييمات حقيقية، وشارة التزام لكل لاعب."
   },
+  "explore": {
+    "title": "اكتشف",
+    "heroTitle": "لا تلعب وحدك",
+    "line1": "لاقي ربعك.",
+    "line2": "والعب لعبتك.",
+    "findGame": "دوّر مباراة",
+    "footballSub": "لاقي لاعبين لفريقك",
+    "padelSub": "مباريات مفتوحة",
+    "runCycle": "جري + دراجات",
+    "runCycleSub": "انضم لمجتمع",
+    "coaches": "المدربين",
+    "coachesSub": "مدربين شخصيين موثوقين — قريباً"
+  },
   "auth": {
-    "loginTitle": "حياك! سجّل برقمك",
-    "phoneLabel": "رقم الموبايل الكويتي",
-    "phoneHint": "٨ أرقام بدون +965",
-    "sendCode": "أرسل الرمز",
+    "signIn": "تسجيل الدخول",
+    "welcomeBack": "حياك من جديد",
+    "subtitle": "مباراتك الجاية تبدأ من هني.",
+    "phoneLabel": "رقم الموبايل",
+    "sendCode": "أرسل رمز التحقق",
     "invalidPhone": "الرقم غير صحيح. لازم يكون رقم موبايل كويتي من ٨ أرقام",
     "codeTitle": "اكتب الرمز",
     "codeSentTo": "أرسلنا رمز إلى {phone}",
     "verify": "تأكيد",
-    "wrongCode": "الرمز غير صحيح، جرّب مرة ثانية"
+    "wrongCode": "الرمز غير صحيح، جرّب مرة ثانية",
+    "terms": "بالمتابعة، أنت توافق على قواعد المجتمع وسياسة الخصوصية."
   },
-  "home": {
-    "title": "قريب منك",
-    "playTonight": "العب الليلة",
-    "empty": "ما في مباريات بعد. كن أول واحد ينشر مباراة!"
+  "onboarding": {
+    "title": "خلنا نعرفك",
+    "chooseSports": "اختر رياضاتك",
+    "pickOne": "اختر رياضة وحدة على الأقل",
+    "area": "منطقتك",
+    "level": "مستواك",
+    "padelQuiz": "لاعبين البادل: ٥ أسئلة سريعة تحدد مستواك من ١ إلى ٧.",
+    "continue": "كمّل"
   },
   "discover": {
     "title": "اكتشف",
-    "filters": "الفلاتر",
-    "mapView": "خريطة",
-    "listView": "قائمة"
+    "search": "دوّر مباريات، ملاعب، مجموعات",
+    "tonight": "الليلة",
+    "spots": "{count, plural, one {مكان واحد} two {مكانين} few {# أماكن} many {# مكان} other {# مكان}}",
+    "going": "{count} رايحين",
+    "free": "مجاناً",
+    "empty": "ما في شي يطابق الفلاتر الحين.",
+    "clear": "امسح الفلاتر"
+  },
+  "match": {
+    "title": "تفاصيل المباراة",
+    "spotsLeft": "{count, plural, one {باقي مكان واحد} two {باقي مكانين} few {باقي # أماكن} many {باقي # مكان} other {باقي # مكان}}",
+    "full": "مكتملة",
+    "when": "متى",
+    "where": "وين",
+    "cost": "التكلفة",
+    "organiser": "المنظّم",
+    "reliable": "ملتزم {percent}٪",
+    "join": "انضم للمباراة",
+    "joinWaitlist": "انضم لقائمة الانتظار",
+    "policy": "الإلغاء قبل ٢٤ ساعة أو أكثر = استرجاع كامل المبلغ."
   },
   "create": {
-    "title": "شنو تبي تنشئ؟",
-    "footballMatch": "مباراة كرة قدم",
-    "padelMatch": "مباراة بادل مفتوحة",
-    "groupEvent": "جرية أو طلعة دراجات"
+    "title": "أنشئ مباراة",
+    "sport": "الرياضة",
+    "format": "النظام",
+    "venue": "الملعب",
+    "selectVenue": "اختر ملعب",
+    "otherPitch": "ملعب ثاني (مو على تلعب)",
+    "dateTime": "التاريخ والوقت",
+    "openSpots": "الأماكن المتاحة",
+    "price": "السعر للاعب (د.ك)",
+    "visibility": "منو يشوفها",
+    "public": "الكل (عامة)",
+    "friends": "الربع بس",
+    "link": "اللي عندهم الرابط بس",
+    "summary": "{spots} أماكن متاحة · كل لاعب يدفع {price}",
+    "publish": "انشر المباراة",
+    "errVenue": "اختر ملعب",
+    "errDate": "اختر تاريخ ووقت بالمستقبل",
+    "errSpots": "مكان واحد على الأقل",
+    "errPrice": "السعر ما يصير بالسالب",
+    "doneTitle": "تمام!",
+    "doneBody": "النشر يشتغل بعد ربط قاعدة البيانات (الأسبوع ٣–٤)."
+  },
+  "venue": {
+    "title": "حجز ملعب",
+    "verified": "ملعب موثّق",
+    "slots": "الأوقات المتاحة",
+    "booked": "محجوز",
+    "pickSlot": "اختر وقت",
+    "book": "احجز {time}",
+    "f_indoor": "مغطى",
+    "f_outdoor": "مكشوف",
+    "f_parking": "مواقف",
+    "f_ac": "مكيّف",
+    "f_showers": "شاور"
+  },
+  "pay": {
+    "title": "تقسيم الدفع",
+    "yourMatch": "مباراتك",
+    "today": "اليوم",
+    "share": "حصتك",
+    "fee": "رسوم الخدمة",
+    "total": "المجموع",
+    "method": "طريقة الدفع",
+    "knet": "كي نت",
+    "applePay": "Apple Pay",
+    "card": "بطاقة بنكية",
+    "pay": "ادفع {amount}",
+    "notConnected": "الدفع يشتغل بعد ربط شركة الدفع (Tap أو MyFatoorah) — الأسبوع ٥–٦."
   },
   "groups": {
-    "title": "مجموعات الجري والدراجات",
-    "findNearMe": "دوّر مجموعة قريبة مني"
+    "title": "مجموعات المجتمع",
+    "view": "شوف المجموعة",
+    "noneNear": "ما في مجموعة قريبة منك؟",
+    "registerInterest": "قول لنا منطقتك — المنظمين بيشوفون الطلب."
+  },
+  "group": {
+    "title": "المجموعة",
+    "next": "الجلسة الجاية",
+    "meetingPoint": "مكان التجمع",
+    "distance": "المسافة",
+    "cost": "التكلفة",
+    "safety": "السلامة: الخوذة إلزامية، سيارة دعم مؤكدة، والموافقة على إخلاء المسؤولية عند الانضمام.",
+    "rsvp": "أنا رايح",
+    "going": "✓ مسجّل — اضغط للإلغاء"
   },
   "me": {
-    "title": "حسابي",
-    "reliability": "ملتزم — {percent}٪ حضور",
-    "levels": "مستوياتي",
-    "logout": "تسجيل خروج"
+    "title": "ملف اللاعب",
+    "newPlayer": "لاعب جديد",
+    "reliableBadge": "ملتزم {percent}٪",
+    "matchesPlayed": "المباريات",
+    "attendance": "نسبة الحضور",
+    "footballLevel": "مستوى الكورة",
+    "padelLevel": "مستوى البادل",
+    "area": "المنطقة المفضلة",
+    "edit": "عدّل رياضاتك ومنطقتك",
+    "venueOwner": "صاحب ملعب؟ افتح لوحة التحكم"
   },
-  "match": { "title": "تفاصيل المباراة", "chat": "دردشة المباراة" },
-  "venue": { "title": "الملعب" },
-  "group": { "title": "المجموعة" },
+  "play": {
+    "title": "مبارياتي",
+    "create": "أنشئ",
+    "upcoming": "الجاية",
+    "paid": "✓ حصتك مدفوعة",
+    "bookCourt": "احجز ملعب"
+  },
+  "activity": {
+    "title": "النشاط",
+    "sample": "تنبيهات تجريبية — أنت تختار شنو يوصلك.",
+    "joinedTitle": "أحمد انضم لكورة الجمعة",
+    "joinedBody": "باقي مكان واحد — شارك المباراة عشان تكتمل.",
+    "spotOpenedTitle": "انفتح مكان",
+    "spotOpenedBody": "بادل مفتوح في مشرف (مستوى ٣–٤) فيه مكان فاضي.",
+    "reminderTitle": "تذكير: المباراة بعد ٣ ساعات",
+    "reminderBody": "مجمع السالمية الرياضي — لا تنسى الماي.",
+    "heatTitle": "تنبيه حرارة",
+    "heatBody": "جرية باجر بتكون حارة وايد. اشرب ماي زيادة.",
+    "minutesAgo": "قبل {count} دقيقة"
+  },
+  "coaches": {
+    "title": "المدربين",
+    "phase2": "قريباً في المرحلة الثانية — الحجز والدفع بعد الإطلاق.",
+    "perSession": "{price} / للجلسة",
+    "view": "شوف الملف"
+  },
   "portal": {
-    "title": "بوابة الملاعب",
-    "calendar": "التقويم",
+    "title": "لوحة الملعب",
+    "partner": "بوابة الشركاء",
+    "today": "اليوم في ملعبك",
     "bookings": "الحجوزات",
-    "payouts": "ملخص المدفوعات اليومي"
+    "occupancy": "نسبة الإشغال",
+    "calendar": "تقويم الملعب",
+    "available": "متاح"
   },
   "admin": {
     "title": "لوحة الفريق",

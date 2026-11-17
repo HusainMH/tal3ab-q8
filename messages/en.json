@@ -1,23 +1,20 @@
 {
   "brand": {
     "name": "TAL3AB Q8",
-    "tagline": "Never play alone.",
+    "tagline": "Never play alone",
     "promise": "From the Gulf shore to the padel court — play together."
   },
   "common": {
     "letsPlay": "Let's play",
-    "welcome": "Welcome",
     "switchLanguage": "عربي",
-    "comingSoon": "Coming soon",
-    "comingInWeek": "We build this in week {week}",
     "kwd": "KWD",
+    "km": "km",
     "perPlayer": "per player",
-    "spotsLeft": "{count} left",
-    "join": "Join",
     "womenOnly": "Women only",
     "level": "Level",
     "back": "Back",
-    "notConfigured": "Supabase is not connected yet. Add the keys to .env.local"
+    "notConfigured": "Supabase is not connected yet. Add the keys to .env.local",
+    "sampleData": "Sample data — real matches appear once Supabase is connected."
   },
   "sports": {
     "football": "Football",
@@ -25,11 +22,16 @@
     "running": "Running",
     "cycling": "Cycling"
   },
+  "levels": {
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced"
+  },
   "nav": {
-    "home": "Home",
-    "discover": "Discover",
-    "create": "Create",
+    "explore": "Explore",
+    "play": "Play",
     "groups": "Groups",
+    "activity": "Activity",
     "me": "Me"
   },
   "landing": {
@@ -45,52 +47,176 @@
     "featureTrustTitle": "Trusted",
     "featureTrustBody": "Clear prices, real ratings and a reliability badge for every player."
   },
+  "explore": {
+    "title": "Explore",
+    "heroTitle": "Never play alone",
+    "line1": "Find your people.",
+    "line2": "Play your game.",
+    "findGame": "Find a game",
+    "footballSub": "Find teammates",
+    "padelSub": "Open matches",
+    "runCycle": "Run + Cycle",
+    "runCycleSub": "Join a community",
+    "coaches": "Coaches",
+    "coachesSub": "Trusted personal trainers — soon"
+  },
   "auth": {
-    "loginTitle": "Welcome! Sign in with your number",
-    "phoneLabel": "Kuwaiti mobile number",
-    "phoneHint": "8 digits, without +965",
-    "sendCode": "Send code",
+    "signIn": "Sign in",
+    "welcomeBack": "Welcome back",
+    "subtitle": "Your next match starts here.",
+    "phoneLabel": "Mobile number",
+    "sendCode": "Send verification code",
     "invalidPhone": "That number isn't valid. It must be an 8-digit Kuwaiti mobile number",
     "codeTitle": "Enter the code",
     "codeSentTo": "We sent a code to {phone}",
     "verify": "Verify",
-    "wrongCode": "Wrong code, try again"
+    "wrongCode": "Wrong code, try again",
+    "terms": "By continuing, you accept our community rules and privacy terms."
   },
-  "home": {
-    "title": "Near you",
-    "playTonight": "Play tonight",
-    "empty": "No matches yet. Be the first to post one!"
+  "onboarding": {
+    "title": "Onboarding",
+    "chooseSports": "Choose your sports",
+    "pickOne": "Pick at least one sport",
+    "area": "Your area",
+    "level": "Skill level",
+    "padelQuiz": "Padel players: a 5-question quiz will set your 1–7 level.",
+    "continue": "Continue"
   },
   "discover": {
     "title": "Discover",
-    "filters": "Filters",
-    "mapView": "Map",
-    "listView": "List"
+    "search": "Search games, venues, groups",
+    "tonight": "Tonight",
+    "spots": "{count, plural, one {# spot} other {# spots}}",
+    "going": "{count} going",
+    "free": "Free",
+    "empty": "Nothing matches these filters right now.",
+    "clear": "Clear filters"
+  },
+  "match": {
+    "title": "Match details",
+    "spotsLeft": "{count, plural, one {# spot left} other {# spots left}}",
+    "full": "Full",
+    "when": "When",
+    "where": "Where",
+    "cost": "Cost",
+    "organiser": "Organiser",
+    "reliable": "Reliable {percent}%",
+    "join": "Join this match",
+    "joinWaitlist": "Join the waiting list",
+    "policy": "Cancel 24 hours or more before kick-off for a full refund."
   },
   "create": {
-    "title": "What do you want to create?",
-    "footballMatch": "Football match",
-    "padelMatch": "Open padel match",
-    "groupEvent": "Group run or ride"
+    "title": "Create match",
+    "sport": "Sport",
+    "format": "Format",
+    "venue": "Venue",
+    "selectVenue": "Select a venue",
+    "otherPitch": "Another pitch (not on TAL3AB)",
+    "dateTime": "Date & time",
+    "openSpots": "Open spots",
+    "price": "Price per player (KWD)",
+    "visibility": "Who can see it",
+    "public": "Everyone (public)",
+    "friends": "Friends only",
+    "link": "Only people with the link",
+    "summary": "{spots} open spots · each player pays {price}",
+    "publish": "Publish match",
+    "errVenue": "Pick a venue",
+    "errDate": "Pick a date and time in the future",
+    "errSpots": "At least 1 open spot",
+    "errPrice": "Price can't be negative",
+    "doneTitle": "Looks good!",
+    "doneBody": "Publishing goes live once the database is connected (weeks 3–4)."
+  },
+  "venue": {
+    "title": "Venue booking",
+    "verified": "Verified venue",
+    "slots": "Available slots",
+    "booked": "Booked",
+    "pickSlot": "Pick a time",
+    "book": "Book {time}",
+    "f_indoor": "Indoor",
+    "f_outdoor": "Outdoor",
+    "f_parking": "Parking",
+    "f_ac": "Air-conditioned",
+    "f_showers": "Showers"
+  },
+  "pay": {
+    "title": "Split payment",
+    "yourMatch": "Your match",
+    "today": "Today",
+    "share": "Your share",
+    "fee": "Service fee",
+    "total": "Total",
+    "method": "Payment method",
+    "knet": "KNET",
+    "applePay": "Apple Pay",
+    "card": "Bank card",
+    "pay": "Pay {amount}",
+    "notConnected": "Payments go live once the payment company (Tap or MyFatoorah) is connected — weeks 5–6."
   },
   "groups": {
-    "title": "Running & cycling groups",
-    "findNearMe": "Find a group near me"
+    "title": "Community groups",
+    "view": "View group",
+    "noneNear": "No group near you?",
+    "registerInterest": "Tell us your area — organisers will see the demand."
+  },
+  "group": {
+    "title": "Group",
+    "next": "Next session",
+    "meetingPoint": "Meeting point",
+    "distance": "Distance",
+    "cost": "Cost",
+    "safety": "Safety: helmet required, support car confirmed, waiver accepted on joining.",
+    "rsvp": "I'm going",
+    "going": "✓ You're going — tap to cancel"
   },
   "me": {
-    "title": "Me",
-    "reliability": "Reliable — {percent}% attendance",
-    "levels": "My levels",
-    "logout": "Log out"
+    "title": "Player profile",
+    "newPlayer": "New player",
+    "reliableBadge": "Reliable {percent}%",
+    "matchesPlayed": "Matches played",
+    "attendance": "Attendance rate",
+    "footballLevel": "Football level",
+    "padelLevel": "Padel level",
+    "area": "Preferred area",
+    "edit": "Edit sports & area",
+    "venueOwner": "Venue owner? Open the dashboard"
   },
-  "match": { "title": "Match details", "chat": "Match chat" },
-  "venue": { "title": "Venue" },
-  "group": { "title": "Group" },
+  "play": {
+    "title": "My games",
+    "create": "Create",
+    "upcoming": "Upcoming",
+    "paid": "✓ Your share is paid",
+    "bookCourt": "Book a court"
+  },
+  "activity": {
+    "title": "Activity",
+    "sample": "Sample notifications — you choose which ones you get.",
+    "joinedTitle": "Ahmed joined Friday Football",
+    "joinedBody": "1 spot left — share the match to fill it.",
+    "spotOpenedTitle": "A spot opened up",
+    "spotOpenedBody": "Open padel in Mishref (level 3–4) has a free spot.",
+    "reminderTitle": "Reminder: kick-off in 3 hours",
+    "reminderBody": "Salmiya Sports Park — bring water.",
+    "heatTitle": "Heat alert",
+    "heatBody": "Tomorrow's outdoor run will be very hot. Drink extra water.",
+    "minutesAgo": "{count} min ago"
+  },
+  "coaches": {
+    "title": "Coach discovery",
+    "phase2": "Coming in phase 2 — booking and payment open after launch.",
+    "perSession": "{price} / session",
+    "view": "View profile"
+  },
   "portal": {
-    "title": "Venue portal",
-    "calendar": "Calendar",
+    "title": "Venue dashboard",
+    "partner": "Partner portal",
+    "today": "Today at your venue",
     "bookings": "Bookings",
-    "payouts": "Daily payout summary"
+    "occupancy": "Occupancy",
+    "calendar": "Court calendar",
+    "available": "Available"
   },
   "admin": {
     "title": "Team control room",

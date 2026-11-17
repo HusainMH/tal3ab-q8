@@ -13,7 +13,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 const handleI18n = createIntlMiddleware(routing);
 
 // Pages you must be logged in to see (anyone can browse home/discover/groups).
-const PRIVATE = ["/create", "/me", "/portal", "/admin"];
+const PRIVATE = ["/create", "/me", "/play", "/activity", "/pay", "/onboarding", "/portal", "/admin"];
 
 export default async function proxy(request: NextRequest) {
   const response = handleI18n(request);

@@ -7,12 +7,13 @@ import { useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { toKuwaitE164 } from "@/lib/core/phone";
+import { Label, btn, fieldClass } from "@/components/ui";
 
 /** Step 1: type your number. Step 2: type the 6-digit code. */
 export function PhoneLogin() {
   const t = useTranslations();
   const router = useRouter();
-  const next = useSearchParams().get("next") ?? "/home";
+  const next = useSearchParams().get("next") ?? "/onboarding";
   const [step, setStep] = useState<"phone" | "code">("phone");
   const [phone, setPhone] = useState("");
   const [code, setCode] = useState("");
@@ -44,56 +45,56 @@ export function PhoneLogin() {
     router.refresh();
   }
 
-  const input =
-    "w-full rounded-xl border-2 border-sand bg-pearl px-4 py-3 text-lg text-ink outline-none focus:border-turquoise";
-  const button =
-    "w-full rounded-full bg-sadu py-3 text-lg font-bold text-pearl disabled:opacity-60";
-
   return (
-    <div className="w-full rounded-3xl bg-pearl p-6 shadow-xl">
+    <div>
+      <h2 className="text-xl font-black text-gulf">
+        {step === "phone" ? t("auth.welcomeBack") : t("auth.codeTitle")}
+      </h2>
+      <p className="mt-1 text-gulf/60">
+        {step === "phone" ? t("auth.subtitle") : t("auth.codeSentTo", { phone: e164 ?? "" })}
+      </p>
+
       {step === "phone" ? (
-        <form onSubmit={sendCode} className="space-y-4">
-          <h1 className="text-xl font-black text-gulf">{t("auth.loginTitle")}</h1>
-          <label className="block space-y-1">
-            <span className="text-sm font-bold text-gulf">{t("auth.phoneLabel")}</span>
-            <div dir="ltr" className="flex items-center gap-2">
-              <span className="rounded-xl bg-sand-light px-3 py-3 font-bold text-gulf">+965</span>
+        <form onSubmit={sendCode} className="mt-8 space-y-6">
+          <label className="block">
+            <Label>{t("auth.phoneLabel")}</Label>
+            <div dir="ltr" className={`${fieldClass} flex items-center gap-3`}>
+              <span className="font-bold">+965</span>
               <input
-                className={input}
+                className="w-full bg-transparent outline-none"
                 inputMode="numeric"
                 autoComplete="tel-national"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="5XXXXXXX"
+                placeholder="5XXX XXXX"
+                aria-label={t("auth.phoneLabel")}
               />
             </div>
-            <span className="text-xs text-ink/60">{t("auth.phoneHint")}</span>
           </label>
-          <button className={button} disabled={busy}>
+          <button className={`${btn.primary} w-full`} disabled={busy}>
             {t("auth.sendCode")}
           </button>
         </form>
       ) : (
-        <form onSubmit={verify} className="space-y-4">
-          <h1 className="text-xl font-black text-gulf">{t("auth.codeTitle")}</h1>
-          <p className="text-sm text-ink/70">
-            {t("auth.codeSentTo", { phone: e164 ?? "" })}
-          </p>
+        <form onSubmit={verify} className="mt-8 space-y-6">
           <input
             dir="ltr"
-            className={`${input} text-center tracking-[0.5em]`}
+            className={`${fieldClass} text-center text-2xl tracking-[0.5em]`}
             inputMode="numeric"
             autoComplete="one-time-code"
             maxLength={6}
             value={code}
             onChange={(e) => setCode(e.target.value)}
+            aria-label={t("auth.codeTitle")}
           />
-          <button className={button} disabled={busy || code.length < 6}>
+          <button className={`${btn.primary} w-full`} disabled={busy || code.length < 6}>
             {t("auth.verify")}
           </button>
         </form>
       )}
-      {error && <p className="mt-3 text-sm font-bold text-sadu">{error}</p>}
+
+      {error && <p className="mt-4 text-sm font-bold text-sadu">{error}</p>}
+      <p className="mt-8 text-sm leading-relaxed text-gulf/60">{t("auth.terms")}</p>
     </div>
   );
 }
