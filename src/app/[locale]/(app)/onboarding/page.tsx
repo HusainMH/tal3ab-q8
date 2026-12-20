@@ -1,17 +1,18 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { areas, pick } from "@/lib/demo";
+import { getAreaNames } from "@/lib/data/areas";
 import { ScreenTitle } from "@/components/ui";
 import { OnboardingForm } from "./OnboardingForm";
 
-/** Screen 03 — Onboarding: sports, area and level (PRD A2, PD1). */
+/** Screen 03 — Onboarding: sports, area and level (PRD A2, PD1). Areas come from Supabase. */
 export default async function OnboardingPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("onboarding");
+  const { names, live } = await getAreaNames(locale);
   return (
-    <div>
+    <div data-areas-source={live ? "supabase" : "sample"}>
       <ScreenTitle>{t("title")}</ScreenTitle>
-      <OnboardingForm areas={areas.map((a) => pick(a, locale))} />
+      <OnboardingForm areas={names} />
     </div>
   );
 }

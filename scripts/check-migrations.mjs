@@ -24,6 +24,15 @@ await db.exec(`
   grant execute on function auth.uid() to anon, authenticated;
 `);
 
+// Like Supabase: anything created in "public" is reachable by anon/authenticated
+// unless a migration takes it away again (that's what we want to test).
+await db.exec(`
+  grant usage on schema public to anon, authenticated;
+  alter default privileges in schema public grant all on tables to anon, authenticated;
+  alter default privileges in schema public grant all on sequences to anon, authenticated;
+  alter default privileges in schema public grant execute on functions to anon, authenticated;
+`);
+
 const dir = join(root, "supabase", "migrations");
 for (const f of readdirSync(dir).filter((f) => f.endsWith(".sql")).sort()) {
   await db.exec(readFileSync(join(dir, f), "utf8"));
@@ -31,13 +40,6 @@ for (const f of readdirSync(dir).filter((f) => f.endsWith(".sql")).sort()) {
 }
 await db.exec(readFileSync(join(root, "supabase", "seed.sql"), "utf8"));
 console.log("✔ seed.sql");
-
-await db.exec(`
-  grant usage on schema public to anon, authenticated;
-  grant all on all tables in schema public to anon, authenticated;
-  grant all on all sequences in schema public to anon, authenticated;
-  grant execute on all functions in schema public to anon, authenticated;
-`);
 
 // ── Test people ──
 const ids = {
@@ -169,6 +171,23 @@ await expectFail("strangers cannot post in the match chat", () =>
 await expectOk("strangers cannot read the match chat", async () => {
   const r = await as("ahmed", `select * from messages where match_id = $1`, [fm.id]);
   if (r.rows.length) throw new Error("could read!");
+});
+
+console.log("\nLocked doors (security check fixes)");
+async function asAnon(sql, params = []) {
+  await db.exec(`set role anon;`);
+  try { return await db.query(sql, params); } finally { await db.exec(`reset role;`); }
+}
+await expectFail("logged-out visitors can't call join_match", () =>
+  asAnon(`select join_match($1)`, [fm.id]), "permission denied");
+await expectOk("private helpers are not in the public API folder", async () => {
+  const r = await db.query(`select proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public' and proname in ('is_female','is_blocked_between','is_match_member','can_see_match','handle_new_user','protect_admin_fields')`);
+  if (r.rows.length) throw new Error("still public: " + r.rows.map((x) => x.proname).join(", "));
+});
+await expectOk("logged-out visitors can still browse public matches", async () => {
+  const r = await asAnon(`select id from matches where id = $1`, [fm.id]);
+  if (!r.rows.length) throw new Error("match hidden from visitors");
 });
 
 console.log(`\n${failed === 0 ? "✅" : "❌"} ${passed} passed, ${failed} failed`);

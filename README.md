@@ -92,18 +92,24 @@ landing page) is a code-drawn stand-in from the brand guide.
 
 ## 🔌 Connecting the real services (step by step)
 
-### 1. Supabase
-1. Go to supabase.com → **New project** → region closest to Kuwait (e.g. Frankfurt / Middle East if available).
-2. **SQL Editor** → paste all of `supabase/migrations/20261117000000_init.sql` → **Run**. Then paste `supabase/seed.sql` → **Run**.
-3. **Project Settings → API** → copy the URL, `anon` key and `service_role` key.
-4. Copy `.env.example` to `.env.local` and paste them in.
-5. **Authentication → Providers → Phone** → turn on, connect an SMS provider (Twilio).
-6. Make yourself admin: **Table editor → profiles** → your row → `role` = `admin`.
+### 1. Supabase ✅ connected (Dec 2026)
+Project **tal3ab-q8** (Frankfurt). Both migrations in `supabase/migrations/` and the 20 areas
+from `supabase/seed.sql` are already installed. `.env.local` holds the URL + public key.
+The Onboarding screen already reads its area list from the real database.
+
+Still for you to do:
+1. **Secret key** (only needed for payments later): Supabase → **Project Settings → API Keys** →
+   copy the *secret* key into `SUPABASE_SERVICE_ROLE_KEY` in `.env.local` yourself. Never paste it in chat.
+2. **SMS login**: **Authentication → Sign In / Providers → Phone** → turn on, connect Twilio.
+   Then set `AUTH_REQUIRED=true` so private pages (/me, /pay, /create…) ask people to log in.
+3. **Make yourself admin** after your first login: **Table editor → profiles** → your row → `role` = `admin`.
+
+New database changes = a new file in `supabase/migrations/` (never edit an old one), checked with `npm.cmd run db:check`.
 
 ### 2. GitHub + Vercel
 1. Create a private repository on github.com and push this folder.
 2. vercel.com → **Add New Project** → pick the repository → it detects Next.js automatically.
-3. **Settings → Environment Variables** → add the same values as `.env.local`.
+3. **Settings → Environment Variables** → add the same values as `.env.local` (including `AUTH_REQUIRED`).
 4. Deploy. Every time you push code, Vercel updates the site automatically.
 
 ---
@@ -116,5 +122,5 @@ landing page) is a code-drawn stand-in from the brand guide.
 | Phone login screen (works once Supabase + SMS are connected) | Weeks 3–4: create-match form, Discover filters, venue pages |
 | Full database: 23 tables, security rules, join/leave/waitlist | Weeks 5–6: payments (Tap or MyFatoorah), receipts |
 | Business rules + 27 automatic tests | Weeks 7–8: chat screen, notifications, share links |
-| Database checks (23 situations) | Weeks 9–10: padel open matches, groups, calendar |
+| Database checks (26 situations) | Weeks 9–10: padel open matches, groups, calendar |
 | Payment doorbell (rejects fake messages) | Weeks 11–12: venue portal, admin tools, launch |

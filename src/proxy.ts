@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import createIntlMiddleware from "next-intl/middleware";
 import { routing } from "@/i18n/routing";
 import { refreshSession } from "@/lib/supabase/session";
-import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { isLoginRequired } from "@/lib/supabase/config";
 
 /**
  * The "bouncer at the door". Runs before every page:
@@ -23,7 +23,7 @@ export default async function proxy(request: NextRequest) {
   const path = "/" + rest.join("/");
   const isPrivate = PRIVATE.some((p) => path === p || path.startsWith(p + "/"));
 
-  if (isPrivate && isSupabaseConfigured && !user) {
+  if (isPrivate && isLoginRequired && !user) {
     const url = request.nextUrl.clone();
     url.pathname = `/${locale}/login`;
     url.searchParams.set("next", path);
