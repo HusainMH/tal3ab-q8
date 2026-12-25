@@ -50,10 +50,11 @@
   "explore": {
     "title": "Explore",
     "heroTitle": "Never play alone",
-    "line1": "Find your people.",
+    "line1": "Complete your crew.",
     "line2": "Play your game.",
     "findGame": "Find a game",
-    "footballSub": "Find teammates",
+    "footballSub": "Complete your team or challenge a new one",
+    "heroAlt": "A Kuwaiti family in sportswear on the seafront with the Kuwait Towers behind them",
     "padelSub": "Open matches",
     "runCycle": "Run + Cycle",
     "runCycleSub": "Join a community",
@@ -111,7 +112,6 @@
     "format": "Format",
     "venue": "Venue",
     "selectVenue": "Select a venue",
-    "otherPitch": "Another pitch (not on TAL3AB)",
     "dateTime": "Date & time",
     "openSpots": "Open spots",
     "price": "Price per player (KWD)",
@@ -126,7 +126,15 @@
     "errSpots": "At least 1 open spot",
     "errPrice": "Price can't be negative",
     "doneTitle": "Looks good!",
-    "doneBody": "Publishing goes live once the database is connected (weeks 3–4)."
+    "doneBody": "Publishing goes live once the database is connected (weeks 3–4).",
+    "court": "Court booking",
+    "courtBook": "Book a court",
+    "courtBooked": "Court already booked",
+    "bookedPlace": "Court or place name",
+    "bookedPlaceHint": "e.g. Qadsia Club pitch",
+    "mapLink": "Map link (optional)",
+    "errPlace": "Enter the court or place name",
+    "errMapLink": "The link must start with https://"
   },
   "venue": {
     "title": "Venue booking",

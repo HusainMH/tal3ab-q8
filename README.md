@@ -1,4 +1,4 @@
-# TAL3AB Q8 — لا تلعب وحدك · Never play alone
+# TAL3AB Q8 — لا تلعب بروحك · Never play alone
 
 The website for TAL3AB Q8. Players use it on their phones (it can be added to the
 home screen like an app). Venue owners use it on laptops. It runs on **Vercel**

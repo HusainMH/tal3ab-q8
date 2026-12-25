@@ -18,7 +18,11 @@ export function CreateMatchForm({ venues }: { venues: VenueOption[] }) {
   const locale = useLocale();
   const [sport, setSport] = useState<MatchSport>("football");
   const [format, setFormat] = useState<string>("5v5");
+  // "book" = pick a court on TAL3AB · "booked" = the organiser already booked one elsewhere
+  const [courtMode, setCourtMode] = useState<"book" | "booked">("book");
   const [venue, setVenue] = useState("");
+  const [place, setPlace] = useState("");
+  const [mapLink, setMapLink] = useState("");
   const [when, setWhen] = useState("");
   const [spots, setSpots] = useState(2);
   const [price, setPrice] = useState(3.5);
@@ -36,7 +40,10 @@ export function CreateMatchForm({ venues }: { venues: VenueOption[] }) {
   function submit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    if (!venue) return setError(t("create.errVenue"));
+    if (courtMode === "book" && !venue) return setError(t("create.errVenue"));
+    if (courtMode === "booked" && !place.trim()) return setError(t("create.errPlace"));
+    if (courtMode === "booked" && mapLink.trim() && !/^https:\/\/\S+$/.test(mapLink.trim()))
+      return setError(t("create.errMapLink"));
     if (!when || new Date(when).getTime() < Date.now()) return setError(t("create.errDate"));
     if (spots < 1) return setError(t("create.errSpots"));
     if (price < 0) return setError(t("create.errPrice"));
@@ -75,20 +82,65 @@ export function CreateMatchForm({ venues }: { venues: VenueOption[] }) {
           ))}
         </select>
       </div>
-      <div>
-        <Label>{t("create.venue")}</Label>
-        <select className={fieldClass} value={venue} onChange={(e) => setVenue(e.target.value)}>
-          <option value="">{t("create.selectVenue")}</option>
-          {venues
-            .filter((v) => v.sport === sport)
-            .map((v) => (
-              <option key={v.id} value={v.id}>
-                {v.name}
-              </option>
-            ))}
-          <option value="other">{t("create.otherPitch")}</option>
-        </select>
-      </div>
+      <fieldset>
+        <legend className="mb-2 text-sm font-bold text-navy">{t("create.court")}</legend>
+        <div className="grid grid-cols-2 gap-2 rounded-full bg-cream p-1" role="radiogroup">
+          {(["book", "booked"] as const).map((m) => (
+            <button
+              key={m}
+              type="button"
+              role="radio"
+              aria-checked={courtMode === m}
+              onClick={() => setCourtMode(m)}
+              className={`rounded-full py-2.5 text-sm font-black transition ${
+                courtMode === m ? "bg-navy text-white shadow-sm" : "text-muted"
+              }`}
+            >
+              {t(m === "book" ? "create.courtBook" : "create.courtBooked")}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
+      {courtMode === "book" ? (
+        <div>
+          <Label>{t("create.venue")}</Label>
+          <select className={fieldClass} value={venue} onChange={(e) => setVenue(e.target.value)}>
+            <option value="">{t("create.selectVenue")}</option>
+            {venues
+              .filter((v) => v.sport === sport)
+              .map((v) => (
+                <option key={v.id} value={v.id}>
+                  {v.name}
+                </option>
+              ))}
+          </select>
+        </div>
+      ) : (
+        <>
+          <div>
+            <Label>{t("create.bookedPlace")}</Label>
+            <input
+              className={fieldClass}
+              value={place}
+              maxLength={120}
+              placeholder={t("create.bookedPlaceHint")}
+              onChange={(e) => setPlace(e.target.value)}
+            />
+          </div>
+          <div>
+            <Label>{t("create.mapLink")}</Label>
+            <input
+              type="url"
+              dir="ltr"
+              className={fieldClass}
+              value={mapLink}
+              placeholder="https://maps.app.goo.gl/…"
+              onChange={(e) => setMapLink(e.target.value)}
+            />
+          </div>
+        </>
+      )}
       <div>
         <Label>{t("create.dateTime")}</Label>
         <input type="datetime-local" className={fieldClass} value={when} onChange={(e) => setWhen(e.target.value)} />

@@ -10,7 +10,7 @@ export const formatFormat = (f: string) => ltr(f.replace("v", "×"));
 /** [3, 4] → "3–4" */
 export const formatRange = ([a, b]: [number, number]) => ltr(`${a}–${b}`);
 
-/** Dates in Kuwait time, in the player's language: "Today 8:30 PM" / "اليوم ٨:٣٠ م". */
+/** Dates in Kuwait time, in the player's language: "اليوم ٨:٣٠ م" or "الجمعة ٢٦ ديسمبر | ٨:٣٠ م". */
 const TZ = "Asia/Kuwait";
 const intlLocale = (locale: string) => (locale === "ar" ? "ar-KW" : "en-GB");
 
@@ -31,9 +31,9 @@ export function formatWhen(iso: string, locale: string, now = new Date()) {
   const diff = kuwaitDayNumber(d) - kuwaitDayNumber(now);
   const time = formatTime(iso, locale);
   if (diff === 0) return `${locale === "ar" ? "اليوم" : "Today"} ${time}`;
-  if (diff === 1) return `${locale === "ar" ? "بكرة" : "Tomorrow"} ${time}`;
+  // Any other day: day name + date, e.g. "الجمعة ٢٦ ديسمبر | ٧:٠٠ م"
   const day = new Intl.DateTimeFormat(intlLocale(locale), {
-    weekday: "short",
+    weekday: "long",
     day: "numeric",
     month: "short",
     timeZone: TZ,

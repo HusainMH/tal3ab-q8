@@ -49,7 +49,7 @@ export const matches: Match[] = [
   {
     id: "m1",
     sport: "football",
-    title: { en: "Friday Football", ar: "كورة الجمعة" },
+    title: { en: "Friday Football", ar: "كرة قدم الجمعة" },
     format: "5v5",
     levelText: "intermediate",
     venueId: "v1",
