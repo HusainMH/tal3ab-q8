@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { DesignHeader } from "./DesignHeader";
+import { SiteFooter } from "./SiteFooter";
 
 /** Tab bar from the Frontend Design boards: Explore · Play · Groups · Activity · Me */
 const tabs = [
@@ -21,7 +22,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="mx-auto flex min-h-dvh max-w-xl flex-col bg-white shadow-sm">
       <DesignHeader />
 
-      <main className="flex-1 px-5 pb-28 pt-6">{children}</main>
+      <main className="flex-1 px-5 pb-28 pt-6">
+        {children}
+        <SiteFooter />
+      </main>
 
       <nav className="fixed inset-x-0 bottom-0 z-20 mx-auto max-w-xl px-3 pb-3">
         <ul className="grid grid-cols-5 rounded-2xl bg-navbar shadow-sm">

@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Wordmark, StarLogo } from "@/components/brand/StarLogo";
 import { SaduBorder } from "@/components/brand/SaduBorder";
+import { SiteFooter } from "@/components/SiteFooter";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 
 /** tal3abq8.com — the public front door. */
@@ -58,7 +59,10 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
         ))}
       </section>
 
-      <footer className="pb-10 text-center text-sm text-navy/60">{b("promise")}</footer>
+      <div className="px-6 pb-10">
+        <p className="text-center text-sm text-navy/60">{b("promise")}</p>
+        <SiteFooter />
+      </div>
     </main>
   );
 }

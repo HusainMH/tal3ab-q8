@@ -223,5 +223,25 @@
     "licences": "Licence reviews",
     "reports": "Reports",
     "disputes": "No-show disputes"
+  },
+  "about": {
+    "title": "About us",
+    "intro": "We're a group of young Kuwaitis who love sport and sports events. We noticed families struggle to find a club, academy or coach, with the information scattered across Instagram and WhatsApp. So we decided to bring it all into one place.",
+    "missionTitle": "Our mission",
+    "mission": "Make it easy for every family and every athlete in Kuwait to find the right club, academy, coach or sports event, quickly and with confidence.",
+    "visionTitle": "Our vision",
+    "vision": "To be Kuwait's first stop for sport: the place anyone starts when they want to move and play.",
+    "goalsTitle": "Our goals",
+    "goal1": "A trusted, up-to-date guide to clubs, academies and coaches in every area of Kuwait.",
+    "goal2": "Bring people together in challenges, tournaments, running and cycling groups.",
+    "goal3": "Support Kuwaiti clubs and academies and connect them with their audience.",
+    "goal4": "Encourage a healthy, active lifestyle for Kuwaiti families.",
+    "contactTitle": "Contact us",
+    "contact": "Want to list your club or academy, or advertise with us? Message us on WhatsApp.",
+    "whatsapp": "WhatsApp"
+  },
+  "footer": {
+    "about": "About us",
+    "rights": "© {year} TAL3AB Q8"
   }
 }
