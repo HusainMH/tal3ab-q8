@@ -1,39 +1,44 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { Wordmark } from "@/components/brand/StarLogo";
-import { isSupabaseConfigured } from "@/lib/supabase/config";
-import { createClient } from "@/lib/supabase/server";
+import { Link } from "@/i18n/navigation";
+import { getStaffRole } from "@/lib/data/staff";
+import { AdminFrame } from "./directory/shared";
 
-/** Your team's control room: licences (V1), reports (S2), no-show disputes (R4). */
+/** The team's control room. Admin + moderators get in; some cards are admin-only. */
 export default async function AdminPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  // Only profiles with role = 'admin' may enter.
-  if (isSupabaseConfigured) {
-    const supabase = await createClient();
-    const { data } = await supabase.rpc("is_admin");
-    if (!data) notFound();
-  }
+  const role = await getStaffRole();
+  if (!role) notFound();
 
   const t = await getTranslations("admin");
-  const cards = [t("licences"), t("reports"), t("disputes")];
+  const later = role === "admin" ? [t("licences"), t("reports"), t("disputes")] : [t("reports")];
   return (
-    <div className="min-h-dvh">
-      <header className="bg-ink px-6 py-4">
-        <Wordmark dark size={20} />
-      </header>
-      <main className="mx-auto max-w-5xl p-6">
-        <h1 className="mb-6 text-3xl font-black text-navy">{t("title")}</h1>
-        <div className="grid gap-4 md:grid-cols-3">
-          {cards.map((c) => (
-            <div key={c} className="rounded-2xl border-t-4 border-navy bg-white p-6 shadow-sm">
-              <h2 className="font-bold text-navy">{c}</h2>
-              <p dir="ltr" className="mt-2 text-sm text-navy/50">week 11–12</p>
-            </div>
-          ))}
-        </div>
-      </main>
-    </div>
+    <AdminFrame title={t("title")}>
+      <p className="-mt-4 mb-6 text-sm text-muted">{role === "admin" ? t("youAdmin") : t("youModerator")}</p>
+      <div className="grid gap-4 md:grid-cols-3">
+        <Link
+          href="/admin/directory"
+          className="rounded-2xl border-t-4 border-teal bg-white p-6 shadow-sm transition hover:shadow-md"
+        >
+          <h2 className="font-black text-navy">{t("directory")}</h2>
+          <p className="mt-2 text-sm text-muted">{t("directorySub")}</p>
+        </Link>
+        <Link
+          href="/admin/venues"
+          className="rounded-2xl border-t-4 border-copper bg-white p-6 shadow-sm transition hover:shadow-md"
+        >
+          <h2 className="font-black text-navy">{t("venues")}</h2>
+          <p className="mt-2 text-sm text-muted">{t("venuesSub")}</p>
+        </Link>
+        {later.map((c) => (
+          <div key={c} className="rounded-2xl border-t-4 border-line bg-white p-6 shadow-sm">
+            <h2 className="font-bold text-navy/60">{c}</h2>
+            <p className="mt-2 text-sm text-muted">{t("soon")}</p>
+          </div>
+        ))}
+      </div>
+    </AdminFrame>
   );
 }

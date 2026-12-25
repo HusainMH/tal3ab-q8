@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PhoneLogin } from "./PhoneLogin";
 import { DesignHeader } from "@/components/DesignHeader";
 
-/** Screen 02 — Sign in with a Kuwaiti mobile number + one-time code (PRD A1). */
+/** Screen 02 — Sign in with email (default) or a Kuwaiti mobile number + one-time code. */
 export default async function LoginPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);

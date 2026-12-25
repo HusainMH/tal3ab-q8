@@ -44,6 +44,9 @@ export default async function MePage({ params }: { params: Promise<{ locale: str
         <Link href="/onboarding" className="text-sm font-bold text-teal">
           {t("me.edit")}
         </Link>
+        <Link href="/bookings" className="text-sm font-bold text-teal">
+          {t("booking.myBookings")}
+        </Link>
         <Link href="/portal" className="text-sm font-bold text-muted">
           {t("me.venueOwner")}
         </Link>

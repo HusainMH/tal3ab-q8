@@ -2,19 +2,24 @@ import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { btn } from "@/components/ui";
+import { BookingLinksBox } from "@/components/directory/BookingLinksBox";
+import { getBookingLinks } from "@/lib/data/directory";
+import { CATEGORIES, categoryColour } from "@/lib/directory";
 
-/** Screen 01 — Landing / Explore: first impression & sports discovery (PRD D1). */
+/** Screen 01 — Explore: hero, the family directory, sports and court-booking links. */
 export default async function ExplorePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("explore");
   const s = await getTranslations("sports");
+  const d = await getTranslations("directory");
+  const bookingLinks = await getBookingLinks(locale);
 
   const sports = [
-    { title: s("football"), sub: t("footballSub"), href: "/discover?sport=football", bar: "bg-teal" },
-    { title: s("padel"), sub: t("padelSub"), href: "/discover?sport=padel", bar: "bg-teal" },
-    { title: t("runCycle"), sub: t("runCycleSub"), href: "/groups", bar: "bg-copper" },
-    { title: t("coaches"), sub: t("coachesSub"), href: "/coaches", bar: "bg-peach" },
+    { title: s("football"), sub: t("footballSub"), href: "/discover?sport=football" },
+    { title: s("padel"), sub: t("padelSub"), href: "/discover?sport=padel" },
+    { title: t("runCycle"), sub: t("runCycleSub"), href: "/groups" },
+    { title: t("coaches"), sub: t("coachesSub"), href: "/directory?category=coach" },
   ];
 
   return (
@@ -46,6 +51,28 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
         </div>
       </section>
 
+      {/* The family directory */}
+      <section>
+        <h2 className="text-xl font-black text-navy">{d("homeTitle")}</h2>
+        <p className="mt-1 text-sm text-muted">{d("homeSub")}</p>
+        <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {CATEGORIES.map((c) => (
+            <li key={c}>
+              <Link
+                href={`/directory?category=${c}`}
+                className="flex h-full items-center gap-3 rounded-2xl bg-cream px-4 py-4 font-black text-navy transition hover:bg-beige"
+              >
+                <span className={`h-8 w-1.5 shrink-0 rounded-full ${categoryColour[c]}`} aria-hidden />
+                {d(`cat_${c}`)}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link href="/directory" className={`${btn.dark} mt-4`}>
+          {d("browseAll")}
+        </Link>
+      </section>
+
       <ul className="space-y-3">
         {sports.map((x) => (
           <li key={x.href}>
@@ -61,6 +88,8 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
           </li>
         ))}
       </ul>
+
+      <BookingLinksBox links={bookingLinks} />
     </div>
   );
 }

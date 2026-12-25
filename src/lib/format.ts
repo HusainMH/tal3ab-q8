@@ -46,3 +46,13 @@ export function formatClock(hhmm: string, locale: string) {
   const [h, m] = hhmm.split(":").map(Number);
   return formatTime(new Date(Date.UTC(2026, 0, 1, h - 3, m)).toISOString(), locale);
 }
+
+/** "السبت، ٢٦ ديسمبر" / "Saturday, 26 Dec" — a day heading in Kuwait time. */
+export function formatDay(iso: string, locale: string) {
+  return new Intl.DateTimeFormat(locale === "ar" ? "ar-KW" : "en-GB", {
+    timeZone: "Asia/Kuwait",
+    weekday: "long",
+    day: "numeric",
+    month: "short",
+  }).format(new Date(iso));
+}

@@ -7,8 +7,8 @@ import { SiteFooter } from "./SiteFooter";
 
 /** Tab bar from the Frontend Design boards: Explore · Play · Groups · Activity · Me */
 const tabs = [
-  { key: "explore", href: "/home", match: ["/home", "/discover", "/match", "/venue", "/coaches"], icon: IconCompass },
-  { key: "play", href: "/play", match: ["/play", "/create", "/pay"], icon: IconBall },
+  { key: "explore", href: "/home", match: ["/home", "/directory", "/club", "/discover", "/match", "/venue", "/coaches"], icon: IconCompass },
+  { key: "play", href: "/play", match: ["/play", "/create", "/pay", "/courts", "/bookings"], icon: IconBall },
   { key: "groups", href: "/groups", match: ["/groups", "/group"], icon: IconPeople },
   { key: "activity", href: "/activity", match: ["/activity"], icon: IconBell },
   { key: "me", href: "/me", match: ["/me", "/onboarding"], icon: IconPerson },

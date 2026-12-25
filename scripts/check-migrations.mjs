@@ -40,6 +40,14 @@ for (const f of readdirSync(dir).filter((f) => f.endsWith(".sql")).sort()) {
 }
 await db.exec(readFileSync(join(root, "supabase", "seed.sql"), "utf8"));
 console.log("✔ seed.sql");
+await db.exec(readFileSync(join(root, "supabase", "directory-data.sql"), "utf8"));
+await db.exec(readFileSync(join(root, "supabase", "directory-data.sql"), "utf8")); // twice: must be safe to re-run
+{
+  const r = await db.query(`select count(*) filter (where not is_sample and status = 'published')::int as real,
+                                   count(*) filter (where is_sample and status = 'published')::int as samples,
+                                   count(*) filter (where not is_sample and area_id is null)::int as no_area from listings`);
+  console.log(`✔ directory-data.sql (${r.rows[0].real} real listings, ${r.rows[0].samples} samples showing, ${r.rows[0].no_area} without area)`);
+}
 
 // ── Test people ──
 const ids = {
@@ -89,9 +97,9 @@ await expectOk("new login automatically gets a profile", async () => {
 });
 await expectFail("a player cannot make themselves admin", () =>
   as("fahad", `update profiles set role = 'admin' where id = auth.uid()`), "only_admin");
-await expectOk("seed loaded 20 Kuwaiti areas", async () => {
+await expectOk("Kuwaiti areas loaded (20 from seed + 12 for clubs)", async () => {
   const r = await db.query(`select count(*)::int n from areas`);
-  if (r.rows[0].n !== 20) throw new Error(`got ${r.rows[0].n}`);
+  if (r.rows[0].n !== 32) throw new Error(`got ${r.rows[0].n}`);
 });
 
 console.log("\nFootball — complete your team (F1–F4)");
@@ -189,6 +197,133 @@ await expectOk("logged-out visitors can still browse public matches", async () =
   const r = await asAnon(`select id from matches where id = $1`, [fm.id]);
   if (!r.rows.length) throw new Error("match hidden from visitors");
 });
+
+console.log("\nDirectory (Phase 1)");
+await db.exec(`update profiles set role = 'moderator' where id = '${ids.owner}';`); // owner acts as a moderator here
+const listingSql = `insert into listings (slug, category, name_ar, name_en, status)
+                    values ($1, 'academy', 'أكاديمية تجربة', 'Test Academy', $2)`;
+await expectOk("guests (logged out) can see published sample listings", async () => {
+  const r = await asAnon(`select slug from listings where status = 'published'`);
+  if (r.rows.length < 5) throw new Error(`only ${r.rows.length} listings visible`);
+});
+await expectFail("guests cannot add a listing", () => asAnon(listingSql, ["guest-try", "published"]));
+await expectFail("a normal player cannot add a listing", () => as("ahmed", listingSql, ["player-try", "published"]));
+await expectOk("a moderator can add a draft listing", () => as("owner", listingSql, ["mod-draft", "draft"]));
+await expectOk("drafts are hidden from guests", async () => {
+  const r = await asAnon(`select 1 from listings where slug = 'mod-draft'`);
+  if (r.rows.length) throw new Error("draft visible!");
+});
+await expectOk("a moderator can publish it", async () => {
+  const r = await as("owner", `update listings set status = 'published' where slug = 'mod-draft' returning updated_at > created_at as touched`);
+  if (!r.rows.length) throw new Error("no row updated");
+});
+await expectFail("a normal player cannot edit a listing", async () => {
+  const r = await as("ahmed", `update listings set name_en = 'Hacked' where slug = 'mod-draft' returning id`);
+  if (!r.rows.length) throw new Error("blocked (0 rows)");
+});
+await expectFail("a normal player cannot delete a listing", async () => {
+  const r = await as("ahmed", `delete from listings where slug = 'mod-draft' returning id`);
+  if (!r.rows.length) throw new Error("blocked (0 rows)");
+});
+await expectOk("a moderator can delete a listing", async () => {
+  await as("owner", listingSql, ["mod-delete-me", "draft"]);
+  const r = await as("owner", `delete from listings where slug = 'mod-delete-me' returning id`);
+  if (!r.rows.length) throw new Error("nothing deleted");
+});
+await expectFail("a moderator cannot make themselves admin", () =>
+  as("owner", `update profiles set role = 'admin' where id = auth.uid()`), "only_admin_can_change_role");
+await expectFail("a bad web address is refused", () =>
+  as("owner", `insert into listings (slug, category, name_ar, name_en, website) values ('bad-link', 'club', 'نادي', 'Club', 'javascript:alert(1)')`));
+await expectOk("guests can see the court-booking links", async () => {
+  const r = await asAnon(`select url from booking_links where active`);
+  if (!r.rows.length) throw new Error("no booking links");
+});
+
+console.log("\nCourt booking through TAL3AB");
+// Tomorrow 6 PM / 7 PM Kuwait time (venues open 4 PM – midnight by default)
+const at = (h) => `(date_trunc('day', now() at time zone 'Asia/Kuwait') + interval '1 day ${h} hours') at time zone 'Asia/Kuwait'`;
+let venueId, courtId, bookingId;
+await expectOk("a court owner can register a venue and courts (starts pending)", async () => {
+  const v = await as("fahad", `insert into venues (owner_id, name_en, name_ar, phone) values (auth.uid(), 'Fahad Arena', 'ملعب فهد', '+965 5555 1234') returning id, status`);
+  venueId = v.rows[0].id;
+  if (v.rows[0].status !== "pending") throw new Error("not pending");
+  const c = await as("fahad", `insert into courts (venue_id, sport, name, price_per_hour_kwd) values ($1, 'football', 'Pitch A', 20) returning id`, [venueId]);
+  courtId = c.rows[0].id;
+});
+await expectFail("nobody can book a venue that isn't approved yet", () =>
+  as("ahmed", `select request_booking($1, ${at(18)}, '+965 6000 0000')`, [courtId]), "venue_not_open");
+await expectFail("a normal player cannot approve a venue", () =>
+  as("ahmed", `select review_venue($1, true)`, [venueId]), "not_allowed");
+await expectOk("a moderator approves it → owner becomes a court owner", async () => {
+  await as("owner", `select review_venue($1, true)`, [venueId]);
+  const r = await db.query(`select v.status, p.role from venues v join profiles p on p.id = v.owner_id where v.id = $1`, [venueId]);
+  if (r.rows[0].status !== "verified" || r.rows[0].role !== "venue_owner") throw new Error(JSON.stringify(r.rows[0]));
+});
+await expectOk("guests can see the approved venue and its courts", async () => {
+  const r = await asAnon(`select c.id from courts c join venues v on v.id = c.venue_id where v.id = $1`, [venueId]);
+  if (!r.rows.length) throw new Error("hidden");
+});
+await expectFail("guests cannot book without logging in", () =>
+  asAnon(`select request_booking($1, ${at(18)}, '+965 6000 0000')`, [courtId]));
+await expectOk("a player sends a booking request for tomorrow 6 PM", async () => {
+  const r = await as("ahmed", `select request_booking($1, ${at(18)}, '+965 6000 0000', 'فريق أحمد') as id`, [courtId]);
+  bookingId = r.rows[0].id;
+});
+await expectFail("someone else cannot book the same hour", () =>
+  as("noura", `select request_booking($1, ${at(18)}, '+965 6000 1111')`, [courtId]), "slot_taken");
+await expectOk("but the next hour is fine", () =>
+  as("noura", `select request_booking($1, ${at(19)}, '+965 6000 1111')`, [courtId]));
+await expectFail("bookings must start on the hour", () =>
+  as("noura", `select request_booking($1, ${at(20)} + interval '30 minutes', '+965 6000 1111')`, [courtId]), "bad_time");
+await expectFail("bookings outside opening hours are refused", () =>
+  as("noura", `select request_booking($1, ${at(9)}, '+965 6000 1111')`, [courtId]), "outside_hours");
+await expectFail("a phone number is required", () =>
+  as("noura", `select request_booking($1, ${at(21)}, 'abc')`, [courtId]), "bad_phone");
+await expectOk("guests see the hour is taken, without names", async () => {
+  const r = await asAnon(`select * from venue_busy($1, now(), now() + interval '3 days')`, [venueId]);
+  if (r.rows.length !== 2) throw new Error(`got ${r.rows.length}`);
+  if ("booked_by" in r.rows[0]) throw new Error("leaks who booked");
+});
+await expectFail("another player cannot read someone's booking details", async () => {
+  const r = await as("sara", `select player_phone from bookings where id = $1`, [bookingId]);
+  if (!r.rows.length) throw new Error("hidden (good)");
+});
+await expectOk("the owner sees the request with the player's phone", async () => {
+  const r = await as("fahad", `select player_phone from bookings where id = $1`, [bookingId]);
+  if (r.rows[0]?.player_phone !== "+965 6000 0000") throw new Error("owner can't see it");
+});
+await expectFail("a different player cannot confirm it", () =>
+  as("sara", `select respond_booking($1, true)`, [bookingId]), "not_your_booking");
+await expectOk("the owner confirms it", async () => {
+  await as("fahad", `select respond_booking($1, true)`, [bookingId]);
+  const r = await db.query(`select status from bookings where id = $1`, [bookingId]);
+  if (r.rows[0].status !== "confirmed") throw new Error(r.rows[0].status);
+});
+await expectOk("the player sees it in 'my bookings' with the venue phone", async () => {
+  const r = await as("ahmed", `select status, venue_phone from my_bookings()`);
+  if (r.rows[0]?.status !== "confirmed" || !r.rows[0].venue_phone) throw new Error(JSON.stringify(r.rows));
+});
+await expectFail("an owner cannot book their own venue", () =>
+  as("fahad", `select request_booking($1, ${at(22)}, '+965 6000 2222')`, [courtId]), "own_venue");
+await expectFail("an owner cannot give their venue to someone else", () =>
+  as("fahad", `update venues set owner_id = $2 where id = $1`, [venueId, ids.sara]), "cannot_change_owner");
+await expectOk("the player can cancel before it starts, and the hour frees up", async () => {
+  await as("ahmed", `select cancel_booking($1)`, [bookingId]);
+  await as("sara", `select request_booking($1, ${at(18)}, '+965 6000 3333')`, [courtId]);
+});
+await expectOk("a moderator can suspend a venue → no new bookings", async () => {
+  await as("owner", `select review_venue($1, false, 'licence expired')`, [venueId]);
+  try {
+    await as("ahmed", `select request_booking($1, ${at(23)}, '+965 6000 0000')`, [courtId]);
+  } catch (e) {
+    if (e.message.includes("venue_not_open")) return;
+    throw e;
+  }
+  throw new Error("still bookable");
+});
+
+await expectFail("a suspended owner cannot re-open their own venue", () =>
+  as("fahad", `update venues set status = 'verified' where id = $1`, [venueId]), "only_admin");
 
 console.log(`\n${failed === 0 ? "✅" : "❌"} ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
