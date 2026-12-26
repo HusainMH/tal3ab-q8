@@ -22,6 +22,14 @@ await db.exec(`
     $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
   grant usage on schema auth to anon, authenticated;
   grant execute on function auth.uid() to anon, authenticated;
+  create schema storage;
+  create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
+  create table storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text, name text);
+  alter table storage.objects enable row level security;
+  create function storage.foldername(name text) returns text[] language sql immutable as
+    $$ select (string_to_array(name, chr(47)))[1:array_length(string_to_array(name, chr(47)), 1) - 1] $$;
+  grant usage on schema storage to anon, authenticated;
+  grant all on storage.objects to anon, authenticated;
 `);
 
 // Like Supabase: anything created in "public" is reachable by anon/authenticated
@@ -324,6 +332,51 @@ await expectOk("a moderator can suspend a venue → no new bookings", async () =
 
 await expectFail("a suspended owner cannot re-open their own venue", () =>
   as("fahad", `update venues set status = 'verified' where id = $1`, [venueId]), "only_admin");
+
+console.log("\nAds");
+let adId;
+await expectOk("a logged-in person can send an ad; it starts as pending", async () => {
+  const r = await as("ahmed", `insert into ads (advertiser_id, title, contact_phone, status, starts_at, ends_at)
+    values (auth.uid(), 'Summer camp', '+965 5000 1111', 'active', now(), now() + interval '30 days') returning id, status, starts_at`);
+  adId = r.rows[0].id;
+  if (r.rows[0].status !== "pending" || r.rows[0].starts_at !== null) throw new Error("turned itself on: " + JSON.stringify(r.rows[0]));
+});
+await expectFail("nobody can send an ad in someone else's name", () =>
+  as("sara", `insert into ads (advertiser_id, title, contact_phone) values ($1, 'Fake', '99999999')`, [ids.ahmed]));
+await expectFail("logged-out visitors cannot send ads", () =>
+  asAnon(`insert into ads (title, contact_phone) values ('Spam', '99999999')`));
+await expectFail("the advertiser cannot switch their own ad on", () =>
+  as("ahmed", `update ads set status = 'active', starts_at = now(), ends_at = now() + interval '1 year' where id = $1 returning id`, [adId])
+    .then((r) => { if (!r.rows.length) throw new Error("blocked"); }));
+await expectOk("a pending ad is not shown to the public", async () => {
+  const r = await asAnon(`select * from active_ads('home')`);
+  if (r.rows.length) throw new Error("shown!");
+});
+await expectOk("other people cannot see the ad or its phone number", async () => {
+  const r = await as("sara", `select * from ads where id = $1`, [adId]);
+  if (r.rows.length) throw new Error("visible");
+});
+await expectOk("staff switch it on for a month → shown without the phone number", async () => {
+  await as("owner", `update ads set status = 'active', starts_at = now(), ends_at = now() + interval '1 month' where id = $1`, [adId]);
+  const r = await asAnon(`select * from active_ads('directory')`);
+  if (r.rows.length !== 1) throw new Error("not shown");
+  if ("contact_phone" in r.rows[0]) throw new Error("phone leaked");
+});
+await expectOk("an expired ad disappears by itself", async () => {
+  await db.query(`update ads set starts_at = now() - interval '2 months', ends_at = now() - interval '1 day' where id = $1`, [adId]);
+  const r = await asAnon(`select * from active_ads('home')`);
+  if (r.rows.length) throw new Error("still shown");
+});
+await expectFail("an advertiser can have at most 3 waiting ads", async () => {
+  for (let i = 0; i < 4; i++)
+    await as("noura", `insert into ads (advertiser_id, title, contact_phone) values (auth.uid(), 'Ad ' || $1, '50001111')`, [i]);
+}, "too_many_pending");
+await expectOk("people upload pictures only into their own folder", async () => {
+  await as("ahmed", `insert into storage.objects (bucket_id, name) values ('ads', $1)`, [ids.ahmed + "/pic.jpg"]);
+  try { await as("ahmed", `insert into storage.objects (bucket_id, name) values ('ads', $1)`, [ids.sara + "/pic.jpg"]); }
+  catch { return; }
+  throw new Error("uploaded into someone else's folder");
+});
 
 console.log(`\n${failed === 0 ? "✅" : "❌"} ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

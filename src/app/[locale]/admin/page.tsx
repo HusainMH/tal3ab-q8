@@ -32,6 +32,13 @@ export default async function AdminPage({ params }: { params: Promise<{ locale: 
           <h2 className="font-black text-navy">{t("venues")}</h2>
           <p className="mt-2 text-sm text-muted">{t("venuesSub")}</p>
         </Link>
+        <Link
+          href="/admin/ads"
+          className="rounded-2xl border-t-4 border-peach bg-white p-6 shadow-sm transition hover:shadow-md"
+        >
+          <h2 className="font-black text-navy">{t("ads")}</h2>
+          <p className="mt-2 text-sm text-muted">{t("adsSub")}</p>
+        </Link>
         {later.map((c) => (
           <div key={c} className="rounded-2xl border-t-4 border-line bg-white p-6 shadow-sm">
             <h2 className="font-bold text-navy/60">{c}</h2>

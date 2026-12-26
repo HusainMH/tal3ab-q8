@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { btn } from "@/components/ui";
 import { BookingLinksBox } from "@/components/directory/BookingLinksBox";
+import { AdSlot } from "@/components/ads/AdSlot";
 import { getBookingLinks } from "@/lib/data/directory";
 import { CATEGORIES, categoryColour } from "@/lib/directory";
 
@@ -50,6 +51,8 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
           </Link>
         </div>
       </section>
+
+      <AdSlot place="home" />
 
       {/* The family directory */}
       <section>

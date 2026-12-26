@@ -8,9 +8,14 @@ export function SiteFooter() {
   const t = useTranslations("footer");
   return (
     <footer className="mt-10 border-t border-line pt-5 text-center text-xs text-muted">
-      <Link href="/about" className="font-bold text-navy hover:text-teal">
-        {t("about")}
-      </Link>
+      <nav className="flex justify-center gap-5">
+        <Link href="/about" className="font-bold text-navy hover:text-teal">
+          {t("about")}
+        </Link>
+        <Link href="/advertise" className="font-bold text-copper hover:text-teal">
+          {t("advertise")}
+        </Link>
+      </nav>
       <p className="mt-2" dir="ltr">
         {t("rights", { year: new Date().getFullYear() })}
       </p>

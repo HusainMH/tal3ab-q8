@@ -5,6 +5,7 @@ import { isCategory } from "@/lib/directory";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { DirectoryList } from "./DirectoryList";
+import { AdSlot } from "@/components/ads/AdSlot";
 
 /** The sports directory: clubs, academies, CrossFit, martial arts, gyms and coaches. Open to guests. */
 export default async function DirectoryPage({
@@ -25,6 +26,9 @@ export default async function DirectoryPage({
     <div>
       <ScreenTitle>{t("title")}</ScreenTitle>
       <p className="-mt-2 mb-4 text-sm text-muted">{t("subtitle")}</p>
+      <div className="mb-5">
+        <AdSlot place="directory" />
+      </div>
       {items === null ? (
         <p className="rounded-2xl bg-cream p-6 text-center text-navy/70">{t("unavailable")}</p>
       ) : (
