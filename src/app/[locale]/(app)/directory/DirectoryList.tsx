@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Chip, fieldClass } from "@/components/ui";
 import { FeaturedBadge, SampleBadge, VerifiedBadge, useAgeLabel } from "@/components/directory/ListingBits";
-import { AUDIENCES, CATEGORIES, categoryColour, type Audience, type Category, type ListingCard, type Tag } from "@/lib/directory";
+import { AUDIENCES, CATEGORIES, categoryColour, normalizeSearch, type Audience, type Category, type ListingCard, type Tag } from "@/lib/directory";
 
 type Props = {
   items: ListingCard[];
@@ -27,13 +27,13 @@ export function DirectoryList({ items, areas, initialCategory }: Props) {
   const areasInUse = useMemo(() => areas.filter((a) => items.some((i) => i.areaId === a.id)), [areas, items]);
 
   const shown = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = normalizeSearch(query);
     return items.filter((i) => {
       if (category && i.category !== category) return false;
       if (audience && !i.audiences.includes(audience)) return false;
       if (areaId && i.areaId !== areaId) return false;
       if (tag && !i.tags.includes(tag)) return false;
-      return !q || i.search.includes(q) || i.tags.some((g) => t(`tags.${g}`).toLowerCase().includes(q));
+      return !q || i.search.includes(q) || i.tags.some((g) => normalizeSearch(t(`tags.${g}`)).includes(q));
     });
   }, [items, query, category, audience, areaId, tag, t]);
 
@@ -162,6 +162,19 @@ export function DirectoryList({ items, areas, initialCategory }: Props) {
             );
           })}
         </ul>
+      )}
+
+      {(!category || category === "gym" || category === "crossfit") && (
+        <a
+          href="https://www.thestaxapp.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 block rounded-2xl border-2 border-dashed border-teal/40 p-5 transition hover:bg-cream"
+        >
+          <span className="block font-black text-navy">{t("directory.passTitle")}</span>
+          <span className="mt-1 block text-sm text-muted">{t("directory.passBody")}</span>
+          <span className="mt-2 block text-sm font-bold text-teal">{t("directory.passCta")}</span>
+        </a>
       )}
     </div>
   );

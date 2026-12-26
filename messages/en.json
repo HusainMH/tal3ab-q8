@@ -37,7 +37,7 @@
   },
   "landing": {
     "heroTitle": "Missing a player?",
-    "heroSubtitle": "Complete your team in a minute. Find padel partners at your level and join running and cycling groups across Kuwait.",
+    "heroSubtitle": "Complete your team and play a pickup game in a minute. Padel partner bailed? Find another one at your level. And join running and cycling groups across Kuwait.",
     "cta": "Let's play",
     "featureTeamTitle": "Complete your team",
     "featureTeamBody": "Post your match and every player pays their share upfront. No chasing money.",
@@ -325,7 +325,10 @@
     "sampleBadge": "Sample",
     "homeTitle": "Find the right place for your family",
     "homeSub": "Clubs, academies and coaches across Kuwait",
-    "browseAll": "See the full directory"
+    "browseAll": "See the full directory",
+    "passTitle": "Can’t find your gym here?",
+    "passBody": "The Stax app gives you one pass to many gyms and studios in Kuwait.",
+    "passCta": "See the Stax app ↗"
   },
   "tags": {
     "football": "Football",

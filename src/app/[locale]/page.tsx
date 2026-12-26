@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { Wordmark, StarLogo } from "@/components/brand/StarLogo";
+import { Wordmark } from "@/components/brand/StarLogo";
 import { SaduBorder } from "@/components/brand/SaduBorder";
 import { SiteFooter } from "@/components/SiteFooter";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
@@ -42,8 +42,21 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
               {b("tagline")}
             </p>
           </div>
-          <div className="flex justify-center">
-            <StarLogo size={260} />
+          {/* People playing: football, padel, running, cycling */}
+          <div aria-hidden className="mx-auto grid w-full max-w-xs grid-cols-2 gap-4">
+            {[
+              { e: "⛹️‍♂️", bg: "bg-teal/25" },
+              { e: "🏃‍♀️", bg: "bg-copper/30" },
+              { e: "🚴‍♂️", bg: "bg-peach/25" },
+              { e: "🤾‍♂️", bg: "bg-cream/15" },
+            ].map((x, i) => (
+              <span
+                key={x.e}
+                className={`flex aspect-square items-center justify-center rounded-3xl text-7xl ${x.bg} ${i % 2 ? "translate-y-6" : ""}`}
+              >
+                {x.e}
+              </span>
+            ))}
           </div>
         </div>
       </section>

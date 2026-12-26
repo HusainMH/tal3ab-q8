@@ -3,6 +3,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 import {
   isTag,
+  normalizeSearch,
   safeHttps,
   type Audience,
   type BookingLink,
@@ -63,7 +64,7 @@ function toCard(r: Row, locale: string): ListingCard {
     featured: r.featured,
     isSample: r.is_sample,
     // search both languages, so "padel" and "بادل" both work
-    search: [r.name_ar, r.name_en, r.areas?.name_ar, r.areas?.name_en, ...tags].filter(Boolean).join(" ").toLowerCase(),
+    search: normalizeSearch([r.name_ar, r.name_en, r.areas?.name_ar, r.areas?.name_en, ...tags].filter(Boolean).join(" ")),
   };
 }
 
