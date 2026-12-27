@@ -1,18 +1,54 @@
+import { redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { getAreaNames } from "@/lib/data/areas";
 import { ScreenTitle } from "@/components/ui";
+import { createClient } from "@/lib/supabase/server";
+import { getMyProfile } from "@/lib/data/profile";
 import { OnboardingForm } from "./OnboardingForm";
 
-/** Screen 03 — Onboarding: sports, area and level (PRD A2, PD1). Areas come from Supabase. */
-export default async function OnboardingPage({ params }: { params: Promise<{ locale: string }> }) {
+/**
+ * Screen 03 — "Let's get to know you": name, gender, sports, area, level.
+ * New people land here after their first login; others come via "edit" on their profile.
+ */
+export default async function OnboardingPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ edit?: string; next?: string }>;
+}) {
   const { locale } = await params;
+  const { edit, next: rawNext } = await searchParams;
   setRequestLocale(locale);
   const t = await getTranslations("onboarding");
-  const { names, live } = await getAreaNames(locale);
+
+  const profile = await getMyProfile(locale);
+  if (!profile) redirect(`/${locale}/login?next=/onboarding`);
+  const next = rawNext && rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/home";
+  // Already set up and just logging in again → go straight on.
+  if (profile.fullName && !edit) redirect(`/${locale}${next}`);
+
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("areas")
+    .select("id, name_ar, name_en")
+    .order(locale === "ar" ? "name_ar" : "name_en")
+    .returns<{ id: number; name_ar: string; name_en: string }[]>();
+  const areas = (data ?? []).map((a) => ({ id: a.id, name: locale === "ar" ? a.name_ar : a.name_en }));
+
   return (
-    <div data-areas-source={live ? "supabase" : "sample"}>
-      <ScreenTitle>{t("title")}</ScreenTitle>
-      <OnboardingForm areas={names} />
+    <div>
+      <ScreenTitle>{edit ? t("editTitle") : t("title")}</ScreenTitle>
+      <OnboardingForm
+        areas={areas}
+        next={edit ? "/me" : next}
+        initial={{
+          fullName: profile.fullName ?? "",
+          areaId: profile.areaId,
+          gender: profile.gender,
+          sports: profile.sports.length ? profile.sports.map((s) => s.sport) : ["football"],
+          level: profile.sports[0]?.level ?? "intermediate",
+        }}
+      />
     </div>
   );
 }

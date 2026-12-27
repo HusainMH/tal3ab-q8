@@ -95,7 +95,19 @@
     "area": "Your area",
     "level": "Skill level",
     "padelQuiz": "Padel players: a 5-question quiz will set your 1–7 level.",
-    "continue": "Continue"
+    "continue": "Continue",
+    "editTitle": "Edit your profile",
+    "name": "Your name",
+    "nameEg": "e.g. Hussain",
+    "gender": "You are (optional)",
+    "g_male": "Male",
+    "g_female": "Female",
+    "genderWhy": "Helps us show matches and clubs that suit you.",
+    "areaNone": "Choose your area",
+    "errName": "Enter your name (at least 2 letters).",
+    "errSave": "Couldn’t save. Please try again.",
+    "login_required": "Please log in first.",
+    "saving": "Saving…"
   },
   "discover": {
     "title": "Discover",
@@ -194,7 +206,7 @@
     "going": "✓ You're going — tap to cancel"
   },
   "me": {
-    "title": "Player profile",
+    "title": "My account",
     "newPlayer": "New player",
     "reliableBadge": "Reliable {percent}%",
     "matchesPlayed": "Matches played",
@@ -202,8 +214,21 @@
     "footballLevel": "Football level",
     "padelLevel": "Padel level",
     "area": "Preferred area",
-    "edit": "Edit sports & area",
-    "venueOwner": "Venue owner? Open the dashboard"
+    "edit": "Edit my profile",
+    "venueOwner": "Own a court?",
+    "noName": "No name yet",
+    "completeProfile": "Complete your profile: add your name and area →",
+    "roleAdmin": "👑 Site admin",
+    "roleModerator": "🛡️ Moderator",
+    "roleOwner": "🏟️ Venue owner",
+    "adminPanel": "Admin panel",
+    "adminPanelSub": "Directory, venues and ads",
+    "bookingsSub": "Court bookings you requested",
+    "myAds": "My ads",
+    "myAdsSub": "Upload an ad and track it",
+    "venueOwnerSub": "Register your venue or open your bookings",
+    "editSub": "Name, area and sports",
+    "logout": "Log out"
   },
   "play": {
     "title": "My games",

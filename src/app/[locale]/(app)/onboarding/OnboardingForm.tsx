@@ -1,31 +1,81 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
-import { Label, StickyAction, btn, fieldClass } from "@/components/ui";
+import { Chip, Label, StickyAction, btn, fieldClass } from "@/components/ui";
 import { SPORTS, type Sport } from "@/lib/core/types";
+import type { Level } from "@/lib/data/profile";
+import { saveProfile } from "./actions";
 
-export function OnboardingForm({ areas }: { areas: string[] }) {
+type Initial = {
+  fullName: string;
+  areaId: number | null;
+  gender: "male" | "female" | null;
+  sports: Sport[];
+  level: Level;
+};
+
+export function OnboardingForm({
+  areas,
+  initial,
+  next,
+}: {
+  areas: { id: number; name: string }[];
+  initial: Initial;
+  next: string;
+}) {
   const t = useTranslations();
   const router = useRouter();
-  const [picked, setPicked] = useState<Sport[]>(["football", "padel"]);
-  const [area, setArea] = useState(areas[0]);
-  const [level, setLevel] = useState("intermediate");
-  const [error, setError] = useState(false);
+  const [name, setName] = useState(initial.fullName);
+  const [picked, setPicked] = useState<Sport[]>(initial.sports);
+  const [areaId, setAreaId] = useState<number | null>(initial.areaId);
+  const [gender, setGender] = useState(initial.gender);
+  const [level, setLevel] = useState<Level>(initial.level);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, start] = useTransition();
 
-  const toggle = (s: Sport) =>
-    setPicked((p) => (p.includes(s) ? p.filter((x) => x !== s) : [...p, s]));
+  const toggle = (s: Sport) => setPicked((p) => (p.includes(s) ? p.filter((x) => x !== s) : [...p, s]));
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (picked.length === 0) return setError(true);
-    // Weeks 1–2: save to Supabase `profiles` + `sport_levels`.
-    router.push("/home");
+    setError(null);
+    if (name.trim().length < 2) return setError(t("onboarding.errName"));
+    if (picked.length === 0) return setError(t("onboarding.pickOne"));
+    start(async () => {
+      const res = await saveProfile({ fullName: name, areaId, gender, sports: picked, level });
+      if (!res.ok) return setError(t(`onboarding.${res.error}`));
+      router.push(next);
+      router.refresh();
+    });
   }
 
   return (
-    <form onSubmit={submit} className="space-y-6">
+    <form onSubmit={submit} className="space-y-6 pb-24">
+      <label className="block">
+        <Label>{t("onboarding.name")}</Label>
+        <input
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          maxLength={60}
+          autoComplete="name"
+          placeholder={t("onboarding.nameEg")}
+          className={fieldClass}
+        />
+      </label>
+
+      <div>
+        <Label>{t("onboarding.gender")}</Label>
+        <div className="flex gap-2">
+          {(["male", "female"] as const).map((g) => (
+            <Chip key={g} active={gender === g} onClick={() => setGender(gender === g ? null : g)}>
+              {t(`onboarding.g_${g}`)}
+            </Chip>
+          ))}
+        </div>
+        <p className="mt-1 text-xs text-muted">{t("onboarding.genderWhy")}</p>
+      </div>
+
       <section>
         <h2 className="mb-3 text-lg font-black text-navy">{t("onboarding.chooseSports")}</h2>
         <div className="grid grid-cols-2 gap-3">
@@ -36,11 +86,8 @@ export function OnboardingForm({ areas }: { areas: string[] }) {
                 key={s}
                 type="button"
                 aria-pressed={on}
-                onClick={() => {
-                  toggle(s);
-                  setError(false);
-                }}
-                className={`h-24 rounded-2xl px-4 text-start text-base font-black transition ${
+                onClick={() => toggle(s)}
+                className={`h-20 rounded-2xl px-4 text-start text-base font-black transition ${
                   on ? "bg-navy text-cream" : "bg-cream text-navy hover:bg-beige"
                 }`}
               >
@@ -49,33 +96,40 @@ export function OnboardingForm({ areas }: { areas: string[] }) {
             );
           })}
         </div>
-        {error && <p className="mt-2 text-sm font-bold text-copper">{t("onboarding.pickOne")}</p>}
       </section>
 
       <div>
         <Label>{t("onboarding.area")}</Label>
-        <select className={fieldClass} value={area} onChange={(e) => setArea(e.target.value)}>
+        <select
+          className={fieldClass}
+          value={areaId ?? ""}
+          onChange={(e) => setAreaId(e.target.value ? Number(e.target.value) : null)}
+        >
+          <option value="">{t("onboarding.areaNone")}</option>
           {areas.map((a) => (
-            <option key={a}>{a}</option>
+            <option key={a.id} value={a.id}>
+              {a.name}
+            </option>
           ))}
         </select>
       </div>
 
       <div>
         <Label>{t("onboarding.level")}</Label>
-        <select className={fieldClass} value={level} onChange={(e) => setLevel(e.target.value)}>
+        <select className={fieldClass} value={level} onChange={(e) => setLevel(e.target.value as Level)}>
           {(["beginner", "intermediate", "advanced"] as const).map((l) => (
             <option key={l} value={l}>
               {t(`levels.${l}`)}
             </option>
           ))}
         </select>
-        {picked.includes("padel") && <p className="mt-2 text-xs text-muted">{t("onboarding.padelQuiz")}</p>}
       </div>
 
+      {error && <p role="alert" className="rounded-2xl bg-copper/10 p-4 text-sm font-bold text-copper">{error}</p>}
+
       <StickyAction>
-        <button type="submit" className={`${btn.primary} w-full`}>
-          {t("onboarding.continue")}
+        <button type="submit" disabled={pending} className={`${btn.primary} w-full`}>
+          {pending ? t("onboarding.saving") : t("onboarding.continue")}
         </button>
       </StickyAction>
     </form>
