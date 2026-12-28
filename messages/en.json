@@ -34,7 +34,8 @@
     "activity": "Activity",
     "me": "Me",
     "directory": "Directory",
-    "bookings": "Bookings"
+    "bookings": "Bookings",
+    "forum": "Forum"
   },
   "landing": {
     "heroTitle": "Missing a player?",
@@ -301,7 +302,9 @@
     "venuesSub": "Approve new venues or suspend them",
     "ads": "Ads",
     "adsSub": "Switch ads on after payment and track their dates",
-    "shortcut": "⚙️ Admin"
+    "shortcut": "⚙️ Admin",
+    "forum": "Forum",
+    "forumSub": "Reports, bans and Khant Heli rooms"
   },
   "about": {
     "title": "About us",
@@ -773,6 +776,14 @@
           ]
         },
         {
+          "h": "Forum (Kuwait 25 and Khant Heli)",
+          "p": [
+            "What you write in the forum is public, even to visitors without an account, and shows your name (or first name only, if you chose that).",
+            "If you report a comment we keep the report for moderators; the author is not told who reported it.",
+            "You can delete your own comments at any time."
+          ]
+        },
+        {
           "h": "Changes",
           "p": [
             "If we change this policy we will update the date above, and announce big changes on the site."
@@ -823,6 +834,14 @@
           ]
         },
         {
+          "h": "Forum",
+          "p": [
+            "Teasing teams is fine; swearing and insulting people, tribes, sects, countries or religions is not.",
+            "You are responsible for what you write. Offensive posts online can lead to legal action under Kuwaiti law.",
+            "Moderators can hide or delete any comment, close rooms, and ban rule-breakers from writing."
+          ]
+        },
+        {
           "h": "Changes",
           "p": [
             "We may update these terms. Using the site after an update means you accept them.",
@@ -831,5 +850,100 @@
         }
       ]
     }
+  },
+  "forum": {
+    "title": "Forum",
+    "subtitle": "Sports talk, questions, and match-day banter.",
+    "khant": "Khant Heli",
+    "khantSub": "A room for every big match. Banter with the other side and feel the buzz.",
+    "kuwait25": "Kuwait 25",
+    "kuwait25Sub": "General sports forum: ask, share, and remember the old days.",
+    "liveRooms": "{count, plural, one {# room live} other {# rooms live}}",
+    "live": "Live",
+    "closed": "Closed",
+    "pinned": "Pinned",
+    "hiddenTag": "Hidden",
+    "rulesTitle": "Forum rules",
+    "rule1": "Tease the team, not the people 😄",
+    "rule2": "No swearing, and nothing against tribes, sects, countries or religions.",
+    "rule3": "A comment with 3 reports is hidden until a moderator checks it.",
+    "rule4": "Rule-breakers are banned from writing. Remember: offensive posts online can break Kuwaiti law.",
+    "loginToWrite": "Log in to write ✍️",
+    "roomsByStaff": "Khant Heli rooms are opened by the TAL3AB team before big matches.",
+    "noRooms": "No rooms yet. We open one before every big match 🔥",
+    "noTopics": "No topics yet. Be the first to ask!",
+    "newTopic": "New topic",
+    "openRoom": "Open a match room",
+    "topicTitle": "Topic title",
+    "topicTitleEg": "e.g. Where can I learn swimming in Hawalli?",
+    "topicBody": "Details (optional)",
+    "topicBodyEg": "Write your question or story…",
+    "roomTitle": "Match",
+    "roomTitleEg": "e.g. Kuwait 🆚 Saudi Arabia – Gulf Cup",
+    "kickOff": "Kick-off (Kuwait time)",
+    "roomIntro": "Opening line (optional)",
+    "roomIntroEg": "Come on fans, who wins tonight?",
+    "post": "Post",
+    "cancel": "Cancel",
+    "sending": "Sending…",
+    "send": "Send",
+    "reply": "Your reply",
+    "replies": "{count, plural, =0 {No replies} one {# reply} other {# replies}}",
+    "replyEg": "Write your reply…",
+    "banterEg": "Banter, politely 😏",
+    "firstReply": "No replies yet. Be the first!",
+    "firstBanter": "It's quiet in here… start the banter 🔥",
+    "closedNote": "This room is closed. Thanks, everyone!",
+    "you": "you",
+    "hiddenPost": "Hidden after {count} reports. Only moderators can see it.",
+    "report": "Report",
+    "reportConfirm": "Report this comment?",
+    "reported": "Thanks, we got your report 🙏",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this comment?",
+    "deleteTopicConfirm": "Delete the whole topic and all replies?",
+    "hide": "Hide",
+    "restore": "Show",
+    "ban": "Ban",
+    "banDays": "{days, plural, one {# day} other {# days}}",
+    "banForever": "Permanent",
+    "banConfirm": "Ban this person from writing?",
+    "banned": "Banned ✓",
+    "staffTools": "Moderator tools",
+    "close": "Close room",
+    "reopen": "Reopen",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "joinBanter": "{count, plural, =0 {Start the banter now} one {# comment, join in} other {# comments, join in}}",
+    "errLogin": "Please log in first.",
+    "errTitle": "The title must be 3 to 120 characters.",
+    "errTooLong": "That's a bit long, please shorten it.",
+    "errEmpty": "Write something first.",
+    "errWords": "That includes a blocked word. Tease the team, not the people 😉",
+    "errBanned": "Your account is temporarily blocked from writing.",
+    "errClosed": "This room is closed for new comments.",
+    "errSlow": "Easy 😅 wait a few seconds and try again.",
+    "errReported": "You already reported this comment.",
+    "errNotAllowed": "You can't do that.",
+    "errGeneric": "Something went wrong, please try again."
+  },
+  "adminForum": {
+    "title": "Forum",
+    "openRoom": "Open a Khant Heli room",
+    "reported": "Reported comments ({count})",
+    "noReports": "No reports. All calm 👌",
+    "hiddenAuto": "auto-hidden",
+    "stillShown": "still visible",
+    "keep": "Fine, keep it",
+    "hide": "Hide",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this comment?",
+    "ban7": "Ban 1 week",
+    "banConfirm": "Ban the author from writing for 7 days?",
+    "banReason": "Broke the forum rules",
+    "bans": "Banned ({count})",
+    "noBans": "Nobody is banned.",
+    "until": "until {date}",
+    "unban": "Lift ban"
   }
 }

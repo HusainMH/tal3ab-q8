@@ -378,5 +378,67 @@ await expectOk("people upload pictures only into their own folder", async () => 
   throw new Error("uploaded into someone else's folder");
 });
 
+
+console.log("\nForum");
+await db.exec(`update profiles set full_name = 'Ahmed Al-Ali' where id = '${ids.ahmed}';
+  update profiles set full_name = 'Sara Q', show_first_name_only = true where id = '${ids.sara}';`);
+let topicId, roomId, postId;
+await expectOk("a logged-in person starts a Kuwait 25 topic; name is stamped and pins ignored", async () => {
+  const r = await as("ahmed", `insert into forum_threads (board, title, author_id, pinned, status, author_name)
+    values ('kuwait25', 'Best padel in Salmiya?', auth.uid(), true, 'closed', 'Admin') returning id, pinned, status, author_name`);
+  topicId = r.rows[0].id;
+  const t = r.rows[0];
+  if (t.pinned || t.status !== "open" || t.author_name !== "Ahmed Al-Ali") throw new Error(JSON.stringify(t));
+});
+await expectFail("normal people cannot open a Khant Heli match room", () =>
+  as("ahmed", `insert into forum_threads (board, title, author_id) values ('khant', 'Kuwait vs KSA', auth.uid())`), "not_allowed");
+await expectOk("a moderator opens a match room", async () => {
+  const r = await as("owner", `insert into forum_threads (board, title, author_id, match_at) values ('khant', 'Kuwait vs KSA', auth.uid(), now()) returning id`);
+  roomId = r.rows[0].id;
+});
+await expectFail("logged-out visitors cannot post", () =>
+  asAnon(`insert into forum_posts (thread_id, body) values ($1, 'hi')`, [roomId]));
+await expectOk("a reply counts on the room; first-name-only is respected", async () => {
+  const r = await as("sara", `insert into forum_posts (thread_id, author_id, body) values ($1, auth.uid(), 'We win 3-0') returning id, author_name`, [roomId]);
+  postId = r.rows[0].id;
+  if (r.rows[0].author_name !== "Sara") throw new Error(r.rows[0].author_name);
+  const c = await db.query(`select post_count from forum_threads where id = $1`, [roomId]);
+  if (c.rows[0].post_count !== 1) throw new Error("count " + c.rows[0].post_count);
+});
+await expectFail("posting twice within 5 seconds is slowed down", () =>
+  as("sara", `insert into forum_posts (thread_id, author_id, body) values ($1, auth.uid(), 'again')`, [roomId]), "slow_down");
+await expectFail("nobody posts in someone else's name", () =>
+  as("ahmed", `insert into forum_posts (thread_id, author_id, body) values ($1, $2, 'fake')`, [roomId, ids.sara]));
+await expectOk("logged-out visitors can read the room", async () => {
+  const r = await asAnon(`select body from forum_posts where thread_id = $1`, [roomId]);
+  if (r.rows.length !== 1) throw new Error("not visible");
+});
+await expectFail("a normal person cannot hide someone's post", () =>
+  as("ahmed", `update forum_posts set hidden = true where id = $1 returning id`, [postId])
+    .then((r) => { if (!r.rows.length) throw new Error("blocked"); }));
+await expectOk("three reports from different people hide the post", async () => {
+  for (const who of ["ahmed", "noura", "fahad"]) await as(who, `insert into forum_reports (post_id, reporter_id) values ($1, auth.uid())`, [postId]);
+  const r = await asAnon(`select id from forum_posts where id = $1`, [postId]);
+  if (r.rows.length) throw new Error("still visible");
+});
+await expectFail("the same person cannot report twice", () =>
+  as("ahmed", `insert into forum_reports (post_id, reporter_id) values ($1, auth.uid())`, [postId]));
+await expectOk("staff still see the hidden post and can restore it", async () => {
+  await as("owner", `update forum_posts set hidden = false where id = $1`, [postId]);
+  const r = await asAnon(`select id from forum_posts where id = $1`, [postId]);
+  if (!r.rows.length) throw new Error("not restored");
+});
+await expectFail("after the moderator closes the room, nobody can post", async () => {
+  await as("owner", `update forum_threads set status = 'closed' where id = $1`, [roomId]);
+  await as("ahmed", `insert into forum_posts (thread_id, author_id, body) values ($1, auth.uid(), 'late')`, [roomId]);
+}, "thread_closed");
+await expectFail("a banned person cannot post", async () => {
+  await as("owner", `insert into forum_bans (user_id, until, created_by) values ($1, now() + interval '7 days', auth.uid())`, [ids.noura]);
+  await as("noura", `insert into forum_posts (thread_id, author_id, body) values ($1, auth.uid(), 'hello')`, [topicId]);
+}, "banned");
+await expectFail("people cannot lift their own ban", () =>
+  as("noura", `delete from forum_bans where user_id = auth.uid() returning user_id`)
+    .then((r) => { if (!r.rows.length) throw new Error("blocked"); }));
+
 console.log(`\n${failed === 0 ? "✅" : "❌"} ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

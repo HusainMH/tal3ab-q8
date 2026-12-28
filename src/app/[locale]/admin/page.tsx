@@ -13,7 +13,7 @@ export default async function AdminPage({ params }: { params: Promise<{ locale: 
   if (!role) notFound();
 
   const t = await getTranslations("admin");
-  const later = role === "admin" ? [t("licences"), t("reports"), t("disputes")] : [t("reports")];
+  const later = role === "admin" ? [t("licences"), t("disputes")] : [];
   return (
     <AdminFrame title={t("title")}>
       <p className="-mt-4 mb-6 text-sm text-muted">{role === "admin" ? t("youAdmin") : t("youModerator")}</p>
@@ -38,6 +38,13 @@ export default async function AdminPage({ params }: { params: Promise<{ locale: 
         >
           <h2 className="font-black text-navy">{t("ads")}</h2>
           <p className="mt-2 text-sm text-muted">{t("adsSub")}</p>
+        </Link>
+        <Link
+          href="/admin/forum"
+          className="rounded-2xl border-t-4 border-navy bg-white p-6 shadow-sm transition hover:shadow-md"
+        >
+          <h2 className="font-black text-navy">{t("forum")}</h2>
+          <p className="mt-2 text-sm text-muted">{t("forumSub")}</p>
         </Link>
         {later.map((c) => (
           <div key={c} className="rounded-2xl border-t-4 border-line bg-white p-6 shadow-sm">

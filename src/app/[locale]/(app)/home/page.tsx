@@ -5,6 +5,7 @@ import { btn } from "@/components/ui";
 import { BookingLinksBox } from "@/components/directory/BookingLinksBox";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { getBookingLinks } from "@/lib/data/directory";
+import { getOpenRooms } from "@/lib/data/forum";
 import { CATEGORIES, categoryColour } from "@/lib/directory";
 
 /** Screen 01 — Explore: hero, the family directory, sports and court-booking links. */
@@ -14,12 +15,13 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
   const t = await getTranslations("explore");
   const s = await getTranslations("sports");
   const d = await getTranslations("directory");
-  const bookingLinks = await getBookingLinks(locale);
+  const [bookingLinks, rooms] = await Promise.all([getBookingLinks(locale), getOpenRooms(1)]);
+  const f = await getTranslations("forum");
 
   const sports = [
-    { title: s("football"), sub: t("footballSub"), href: "/discover?sport=football" },
-    { title: s("padel"), sub: t("padelSub"), href: "/discover?sport=padel" },
-    { title: t("runCycle"), sub: t("runCycleSub"), href: "/groups" },
+    { title: s("football"), sub: t("footballSub"), href: "/courts" },
+    { title: s("padel"), sub: t("padelSub"), href: "/courts" },
+    { title: t("runCycle"), sub: t("runCycleSub"), href: "/directory?category=club" },
     { title: t("coaches"), sub: t("coachesSub"), href: "/directory?category=coach" },
   ];
 
@@ -51,6 +53,23 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
           </Link>
         </div>
       </section>
+
+      {rooms[0] && (
+        <Link
+          href={`/forum/t/${rooms[0].id}`}
+          className="flex items-center gap-4 rounded-2xl bg-navy p-4 text-white transition hover:brightness-110"
+        >
+          <span className="text-3xl" aria-hidden>🔥</span>
+          <span className="min-w-0 flex-1">
+            <span className="flex items-center gap-1.5 text-xs font-black text-peach">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-peach" aria-hidden />
+              {f("khant")} · {f("live")}
+            </span>
+            <span className="block truncate font-black">{rooms[0].title}</span>
+            <span className="block text-sm text-cream/70">{f("joinBanter", { count: rooms[0].post_count })}</span>
+          </span>
+        </Link>
+      )}
 
       <AdSlot place="home" />
 
