@@ -13,7 +13,9 @@ import { isLoginRequired } from "@/lib/supabase/config";
 const handleI18n = createIntlMiddleware(routing);
 
 // Pages you must be logged in to see (anyone can browse home/discover/groups).
-const PRIVATE = ["/create", "/me", "/play", "/activity", "/pay", "/onboarding", "/portal", "/admin"];
+const PRIVATE = ["/me", "/bookings", "/onboarding", "/portal", "/admin"];
+// Early design screens that still show made-up data. Hidden until they are built for real.
+const RETIRED = ["/discover", "/groups", "/group", "/activity", "/coaches", "/create", "/match", "/pay"];
 
 export default async function proxy(request: NextRequest) {
   const response = handleI18n(request);
@@ -22,6 +24,13 @@ export default async function proxy(request: NextRequest) {
   const [, locale, ...rest] = request.nextUrl.pathname.split("/");
   const path = "/" + rest.join("/");
   const isPrivate = PRIVATE.some((p) => path === p || path.startsWith(p + "/"));
+
+  if (RETIRED.some((p) => path === p || path.startsWith(p + "/"))) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${locale}/home`;
+    url.search = "";
+    return NextResponse.redirect(url);
+  }
 
   if (isPrivate && isLoginRequired && !user) {
     const url = request.nextUrl.clone();

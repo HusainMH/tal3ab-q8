@@ -38,11 +38,11 @@ type Row = {
   verified: boolean;
   featured: boolean;
   is_sample: boolean;
-  areas: { name_ar: string; name_en: string } | null;
+  areas: { name_ar: string; name_en: string; lat?: number | null; lng?: number | null } | null;
 };
 
 const CARD_COLUMNS =
-  "slug, category, name_ar, name_en, sports, audiences, min_age, max_age, area_id, verified, featured, is_sample, areas(name_ar, name_en)";
+  "slug, category, name_ar, name_en, sports, audiences, min_age, max_age, area_id, verified, featured, is_sample, logo_url, price_note_ar, price_note_en, whatsapp, instagram, website, areas(name_ar, name_en, lat, lng)";
 
 const pickLang = (locale: string, ar: string | null, en: string | null) => (locale === "ar" ? ar ?? en : en ?? ar);
 
@@ -63,6 +63,13 @@ function toCard(r: Row, locale: string): ListingCard {
     verified: r.verified,
     featured: r.featured,
     isSample: r.is_sample,
+    logo: safeHttps(r.logo_url),
+    price: pickLang(locale, r.price_note_ar, r.price_note_en),
+    whatsapp: r.whatsapp?.replace(/\D/g, "") || null,
+    instagram: r.instagram?.replace(/^@/, "").trim() || null,
+    website: safeHttps(r.website),
+    lat: r.areas?.lat ?? null,
+    lng: r.areas?.lng ?? null,
     // search both languages, so "padel" and "بادل" both work
     search: normalizeSearch([r.name_ar, r.name_en, r.areas?.name_ar, r.areas?.name_en, ...tags].filter(Boolean).join(" ")),
   };

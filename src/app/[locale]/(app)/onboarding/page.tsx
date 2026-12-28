@@ -24,8 +24,9 @@ export default async function OnboardingPage({
   const profile = await getMyProfile(locale);
   if (!profile) redirect(`/${locale}/login?next=/onboarding`);
   const next = rawNext && rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/home";
-  // Already set up and just logging in again → go straight on.
-  if (profile.fullName && !edit) redirect(`/${locale}${next}`);
+  // Already set up and just logging in again → go straight on (the team goes to the admin panel).
+  const staff = profile.role === "admin" || profile.role === "moderator";
+  if (profile.fullName && !edit) redirect(`/${locale}${staff && !rawNext ? "/admin" : next}`);
 
   const supabase = await createClient();
   const { data } = await supabase
@@ -40,7 +41,7 @@ export default async function OnboardingPage({
       <ScreenTitle>{edit ? t("editTitle") : t("title")}</ScreenTitle>
       <OnboardingForm
         areas={areas}
-        next={edit ? "/me" : next}
+        next={edit ? "/me" : staff && !rawNext ? "/admin" : next}
         initial={{
           fullName: profile.fullName ?? "",
           areaId: profile.areaId,

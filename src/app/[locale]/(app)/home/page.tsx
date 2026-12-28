@@ -46,7 +46,7 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
             <br />
             {t("line2")}
           </p>
-          <Link href="/discover" className={`${btn.primary} mt-4`}>
+          <Link href="/play" className={`${btn.primary} mt-4`}>
             {t("findGame")}
           </Link>
         </div>

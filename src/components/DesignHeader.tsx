@@ -6,8 +6,9 @@ import { LanguageSwitch } from "./LanguageSwitch";
  * Navy header from the Frontend Design boards:
  * "TAL3AB" in white, "Q8" in peach, and the tagline underneath.
  */
-export function DesignHeader({ subtitle, href = "/home" }: { subtitle?: string; href?: string }) {
+export function DesignHeader({ subtitle, href = "/home", isStaff = false }: { subtitle?: string; href?: string; isStaff?: boolean }) {
   const t = useTranslations("brand");
+  const a = useTranslations("admin");
   return (
     <header className="rounded-b-3xl bg-navy px-5 pb-8 pt-5 text-white">
       <div className="flex items-start justify-between">
@@ -19,7 +20,14 @@ export function DesignHeader({ subtitle, href = "/home" }: { subtitle?: string; 
             {subtitle ?? t("tagline")}
           </span>
         </Link>
-        <LanguageSwitch className="text-mist" />
+        <div className="flex items-center gap-2">
+          {isStaff && (
+            <Link href="/admin" className="rounded-full bg-peach px-3 py-1.5 text-sm font-black text-navy">
+              {a("shortcut")}
+            </Link>
+          )}
+          <LanguageSwitch className="text-mist" />
+        </div>
       </div>
     </header>
   );

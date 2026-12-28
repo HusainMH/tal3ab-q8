@@ -1,53 +1,67 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { matches, pick } from "@/lib/demo";
-import { formatWhen } from "@/lib/format";
-import { ScreenTitle, SampleNote, btn } from "@/components/ui";
+import { ScreenTitle } from "@/components/ui";
 
-/** Play tab — my upcoming games + create a match. (Not drawn on the boards; follows their style.) */
+/** Play tab: every real way to get playing today, plus what is coming next. */
 export default async function PlayPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations();
-  const mine = matches.slice(0, 1);
+  const t = await getTranslations("play");
+
+  const ready = [
+    { href: "/courts", emoji: "🏟️", title: t("courtsTitle"), sub: t("courtsSub"), tone: "bg-navy text-cream", subTone: "text-cream/75" },
+    { href: "/directory?category=academy", emoji: "⚽", title: t("academiesTitle"), sub: t("academiesSub") },
+    { href: "/directory?category=gym", emoji: "🏋️", title: t("gymsTitle"), sub: t("gymsSub") },
+    { href: "/directory?category=coach", emoji: "🧑‍🏫", title: t("coachesTitle"), sub: t("coachesSub") },
+  ];
+  const soon = [
+    { emoji: "🙋", title: t("openGamesTitle"), sub: t("openGamesSub") },
+    { emoji: "⚔️", title: t("challengesTitle"), sub: t("challengesSub") },
+    { emoji: "🏆", title: t("tournamentsTitle"), sub: t("tournamentsSub") },
+  ];
 
   return (
     <div>
-      <ScreenTitle
-        action={
-          <Link href="/create" className={btn.small}>
-            + {t("play.create")}
-          </Link>
-        }
-      >
-        {t("play.title")}
-      </ScreenTitle>
-      <SampleNote text={t("common.sampleData")} />
-      <h2 className="mb-3 text-sm font-black uppercase tracking-wider text-navy">{t("play.upcoming")}</h2>
+      <ScreenTitle>{t("hubTitle")}</ScreenTitle>
+      <p className="-mt-2 mb-5 text-muted">{t("hubSub")}</p>
+
       <ul className="space-y-3">
-        {mine.map((m) => (
-          <li key={m.id}>
-            <Link href={`/match/${m.id}`} className="block rounded-2xl bg-navy p-5 text-cream">
-              <p className="font-black uppercase">{pick(m.title, locale)}</p>
-              <p className="mt-1 text-sm text-cream/75">
-                {formatWhen(m.startsAt, locale)} | {pick(m.venue, locale)}
-              </p>
-              <p className="mt-3 text-xs font-bold text-peach">{t("play.paid")}</p>
+        {ready.map((c) => (
+          <li key={c.href}>
+            <Link
+              href={c.href}
+              className={`flex items-center gap-4 rounded-2xl p-5 transition hover:brightness-95 ${c.tone ?? "bg-cream text-navy"}`}
+            >
+              <span className="text-3xl" aria-hidden>
+                {c.emoji}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-lg font-black">{c.title}</span>
+                <span className={`mt-0.5 block text-sm ${c.subTone ?? "text-muted"}`}>{c.sub}</span>
+              </span>
+              <span aria-hidden className="text-xl rtl:rotate-180">
+                ›
+              </span>
             </Link>
           </li>
         ))}
       </ul>
-      <div className="mt-6 rounded-2xl bg-cream p-5">
-        <p className="font-bold text-navy">{t("play.bookCourt")}</p>
-        <div className="mt-3 flex gap-2">
-          <Link href="/venue/v1" className={btn.dark}>
-            {t("sports.football")}
-          </Link>
-          <Link href="/venue/v2" className={btn.dark}>
-            {t("sports.padel")}
-          </Link>
-        </div>
-      </div>
+
+      <h2 className="mb-3 mt-8 text-sm font-black uppercase tracking-wider text-navy">{t("soonTitle")}</h2>
+      <ul className="space-y-2">
+        {soon.map((c) => (
+          <li key={c.title} className="flex items-center gap-4 rounded-2xl border-2 border-dashed border-line p-4">
+            <span className="text-2xl opacity-70" aria-hidden>
+              {c.emoji}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-black text-navy">{c.title}</span>
+              <span className="block text-sm text-muted">{c.sub}</span>
+            </span>
+            <span className="rounded-full bg-peach/30 px-2.5 py-1 text-xs font-black text-copper">{t("soon")}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

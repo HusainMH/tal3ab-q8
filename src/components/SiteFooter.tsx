@@ -8,12 +8,18 @@ export function SiteFooter() {
   const t = useTranslations("footer");
   return (
     <footer className="mt-10 border-t border-line pt-5 text-center text-xs text-muted">
-      <nav className="flex justify-center gap-5">
+      <nav className="flex flex-wrap justify-center gap-x-5 gap-y-2">
         <Link href="/about" className="font-bold text-navy hover:text-teal">
           {t("about")}
         </Link>
         <Link href="/advertise" className="font-bold text-copper hover:text-teal">
           {t("advertise")}
+        </Link>
+        <Link href="/privacy" className="font-bold text-navy hover:text-teal">
+          {t("privacy")}
+        </Link>
+        <Link href="/terms" className="font-bold text-navy hover:text-teal">
+          {t("terms")}
         </Link>
       </nav>
       <p className="mt-2" dir="ltr">

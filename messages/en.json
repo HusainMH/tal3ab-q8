@@ -33,7 +33,8 @@
     "groups": "Groups",
     "activity": "Activity",
     "me": "Me",
-    "directory": "Directory"
+    "directory": "Directory",
+    "bookings": "Bookings"
   },
   "landing": {
     "heroTitle": "Missing a player?",
@@ -86,7 +87,10 @@
     "emailNotReady": "Email sending is still in test mode. Try your mobile number or contact us.",
     "sendFailed": "Couldn't send the code. Try again shortly.",
     "linkExpired": "That login link expired or was opened on another device. Request a new code.",
-    "phoneNotReady": "Mobile login is coming soon. Use your email for now."
+    "phoneNotReady": "Mobile login is coming soon. Use your email for now.",
+    "withGoogle": "Continue with Google",
+    "or": "or",
+    "googleNotReady": "Google sign-in is coming soon. Please use email for now."
   },
   "onboarding": {
     "title": "Onboarding",
@@ -235,7 +239,25 @@
     "create": "Create",
     "upcoming": "Upcoming",
     "paid": "✓ Your share is paid",
-    "bookCourt": "Book a court"
+    "bookCourt": "Book a court",
+    "hubTitle": "Let’s play",
+    "hubSub": "Everything you need to start today.",
+    "courtsTitle": "Book a court",
+    "courtsSub": "Pick a court and an hour; the owner confirms.",
+    "academiesTitle": "Kids’ academies",
+    "academiesSub": "Football, swimming, padel and more.",
+    "gymsTitle": "Gyms & studios",
+    "gymsSub": "Men’s and women’s gyms near you.",
+    "coachesTitle": "Personal coaches",
+    "coachesSub": "One-to-one training at your level.",
+    "soonTitle": "Coming soon",
+    "soon": "Soon",
+    "openGamesTitle": "Open games",
+    "openGamesSub": "Short a player? Post it and people join.",
+    "challengesTitle": "Challenges",
+    "challengesSub": "Challenge another team on a court.",
+    "tournamentsTitle": "Tournaments",
+    "tournamentsSub": "Enter your team and follow results."
   },
   "activity": {
     "title": "Activity",
@@ -278,7 +300,8 @@
     "venues": "Venues & owners",
     "venuesSub": "Approve new venues or suspend them",
     "ads": "Ads",
-    "adsSub": "Switch ads on after payment and track their dates"
+    "adsSub": "Switch ads on after payment and track their dates",
+    "shortcut": "⚙️ Admin"
   },
   "about": {
     "title": "About us",
@@ -299,7 +322,9 @@
   "footer": {
     "about": "About us",
     "rights": "© {year} TAL3AB Q8",
-    "advertise": "Advertise"
+    "advertise": "Advertise",
+    "privacy": "Privacy",
+    "terms": "Terms"
   },
   "directory": {
     "title": "Directory",
@@ -356,7 +381,12 @@
     "browseAll": "See the full directory",
     "passTitle": "Can’t find your gym here?",
     "passBody": "The Stax app gives you one pass to many gyms and studios in Kuwait.",
-    "passCta": "See the Stax app ↗"
+    "passCta": "See the Stax app ↗",
+    "nearMe": "Near me",
+    "nearOn": "Sorted by closest to you ✓",
+    "locating": "Finding you…",
+    "locError": "Couldn’t get your location. Allow location in your browser, or pick your area.",
+    "km": "~{km} km"
   },
   "tags": {
     "football": "Football",
@@ -678,5 +708,128 @@
     "deleteConfirm": "Delete this ad for good?",
     "reasonPrompt": "Reason? (the advertiser will see it)",
     "error": "Couldn’t save. Please try again."
+  },
+  "legal": {
+    "updated": "Last updated: 28 December 2026",
+    "contact": "Questions, or want your account or data deleted? Message us on WhatsApp.",
+    "whatsapp": "Contact us on WhatsApp",
+    "privacy": {
+      "title": "Privacy policy",
+      "intro": "TAL3AB Q8 is a Kuwaiti sports directory. This page explains, simply, what information we collect, why, and how we protect it.",
+      "sections": [
+        {
+          "h": "What we collect",
+          "p": [
+            "When you sign up: your email, or your phone number if you sign up by phone.",
+            "If you sign in with Google: only your name, email and profile picture from Google. We never see your password.",
+            "Profile details you choose to add: name, area, sports and level, and gender (optional).",
+            "If you book a court: the court and time you picked.",
+            "If you submit an ad: the ad image, text, link, your phone number and notes."
+          ]
+        },
+        {
+          "h": "Why we use it",
+          "p": [
+            "To sign you in and keep you signed in.",
+            "To show places and activities that suit you and are near you.",
+            "So the court owner can confirm your booking and contact you.",
+            "So the TAL3AB team can review your ad and contact you about payment and activation."
+          ]
+        },
+        {
+          "h": "Who can see it",
+          "p": [
+            "We do not sell your information or share it with advertising companies.",
+            "Your phone number and notes on ads are seen only by the TAL3AB team.",
+            "A court owner sees only the bookings for their own court.",
+            "We use trusted services to run the site: Supabase (database and sign-in) and Vercel (hosting)."
+          ]
+        },
+        {
+          "h": "Your location",
+          "p": [
+            "The \"Near me\" button uses your location only if you allow it in your browser, and sorts places on your device. We never store or receive your location."
+          ]
+        },
+        {
+          "h": "Cookies",
+          "p": [
+            "We use sign-in cookies only, to keep you logged in. No tracking or advertising cookies."
+          ]
+        },
+        {
+          "h": "Keeping it safe",
+          "p": [
+            "Connections to the site are encrypted (HTTPS).",
+            "Each person can see and edit only their own information; the admin team sees what they need to do their job."
+          ]
+        },
+        {
+          "h": "Your rights",
+          "p": [
+            "You can edit your name and details any time from \"My account\".",
+            "You can ask us to delete your account and all your data; we will do it within 30 days.",
+            "The site is not aimed at children under 13. Parents can browse academies for their children from their own account."
+          ]
+        },
+        {
+          "h": "Changes",
+          "p": [
+            "If we change this policy we will update the date above, and announce big changes on the site."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of use",
+      "intro": "By using TAL3AB Q8 you agree to these terms. We have kept them short and clear.",
+      "sections": [
+        {
+          "h": "What TAL3AB Q8 is",
+          "p": [
+            "A directory of clubs, academies, gyms and coaches in Kuwait, plus court booking and ads.",
+            "Listing details (prices, hours, contacts) come from official sources but can change. Check with the place before you sign up or pay."
+          ]
+        },
+        {
+          "h": "Your account",
+          "p": [
+            "Your details must be accurate.",
+            "You are responsible for your account and anything done with it.",
+            "We may suspend accounts that misuse the site, harass people or post anything inappropriate."
+          ]
+        },
+        {
+          "h": "Court bookings",
+          "p": [
+            "A booking is a request to the court owner and is only confirmed once the owner confirms it.",
+            "Payment is made at the venue directly to the owner, unless we say otherwise.",
+            "If you cannot make it, cancel early so someone else can play."
+          ]
+        },
+        {
+          "h": "Ads",
+          "p": [
+            "An ad costs 20 KD per month and only goes live after we review and activate it.",
+            "Ads must be accurate and family-friendly. We may reject or pause any ad that breaks this.",
+            "You are responsible for your ad's content, images and links."
+          ]
+        },
+        {
+          "h": "Places and third parties",
+          "p": [
+            "TAL3AB Q8 is not responsible for the services that clubs, academies and venues provide. Any agreement or payment is between you and them.",
+            "Links to other sites (Instagram, WhatsApp, venue websites) are not under our control."
+          ]
+        },
+        {
+          "h": "Changes",
+          "p": [
+            "We may update these terms. Using the site after an update means you accept them.",
+            "These terms are governed by the laws of the State of Kuwait."
+          ]
+        }
+      ]
+    }
   }
 }

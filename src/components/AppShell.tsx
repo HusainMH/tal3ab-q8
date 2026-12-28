@@ -5,22 +5,21 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { DesignHeader } from "./DesignHeader";
 import { SiteFooter } from "./SiteFooter";
 
-/** Tab bar from the Frontend Design boards: Explore · Play · Groups · Activity · Me */
+/** Bottom tabs: Explore · Play · My bookings · Me (only screens with real data). */
 const tabs = [
-  { key: "explore", href: "/home", match: ["/home", "/directory", "/club", "/discover", "/match", "/venue", "/coaches"], icon: IconCompass },
-  { key: "play", href: "/play", match: ["/play", "/create", "/pay", "/courts", "/bookings"], icon: IconBall },
-  { key: "groups", href: "/groups", match: ["/groups", "/group"], icon: IconPeople },
-  { key: "activity", href: "/activity", match: ["/activity"], icon: IconBell },
-  { key: "me", href: "/me", match: ["/me", "/onboarding"], icon: IconPerson },
+  { key: "explore", href: "/home", match: ["/home", "/directory", "/club"], icon: IconCompass },
+  { key: "play", href: "/play", match: ["/play", "/courts", "/venue"], icon: IconBall },
+  { key: "bookings", href: "/bookings", match: ["/bookings"], icon: IconCalendar },
+  { key: "me", href: "/me", match: ["/me", "/onboarding", "/advertise"], icon: IconPerson },
 ] as const;
 
-export function AppShell({ children }: { children: React.ReactNode }) {
+export function AppShell({ children, isStaff = false }: { children: React.ReactNode; isStaff?: boolean }) {
   const t = useTranslations();
   const pathname = usePathname();
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-xl flex-col bg-white shadow-sm">
-      <DesignHeader />
+      <DesignHeader isStaff={isStaff} />
 
       <main className="flex-1 px-5 pb-28 pt-6">
         {children}
@@ -28,7 +27,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </main>
 
       <nav className="fixed inset-x-0 bottom-0 z-20 mx-auto max-w-xl px-3 pb-3">
-        <ul className="grid grid-cols-5 rounded-2xl bg-navbar shadow-sm">
+        <ul className="grid grid-cols-4 rounded-2xl bg-navbar shadow-sm">
           {tabs.map((tab) => {
             const active = tab.match.some((p) => pathname === p || pathname.startsWith(p + "/"));
             const Icon = tab.icon;
@@ -60,11 +59,8 @@ function IconCompass() {
 function IconBall() {
   return (<svg {...svg}><circle cx="12" cy="12" r="9" /><path d="m12 7 4 3-1.5 4.5h-5L8 10z" /></svg>);
 }
-function IconPeople() {
-  return (<svg {...svg}><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0" /><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6" /></svg>);
-}
-function IconBell() {
-  return (<svg {...svg}><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" /><path d="M10 21h4" /></svg>);
+function IconCalendar() {
+  return (<svg {...svg}><rect x="3.5" y="5" width="17" height="15" rx="2.5" /><path d="M8 3v4M16 3v4M3.5 10h17" /></svg>);
 }
 function IconPerson() {
   return (<svg {...svg}><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>);
